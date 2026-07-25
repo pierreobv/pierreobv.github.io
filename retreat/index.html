@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NEXT Retreats · Delegate Portal</title>
+<style>body{background:#161618;color:#A6A6A6;font-family:-apple-system,Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}
+.b{text-align:center}.n{font-weight:800;font-size:22px;color:#fff}.n i{color:#FFCF33;font-style:normal}
+.s{font-size:12px;margin-top:10px}.err{max-width:300px;line-height:1.6;font-size:13px}</style>
+</head>
+<body>
+<div class="b"><div class="n">NEXT<i>.io</i> RETREATS</div><div class="s" id="st">Opening the portal…</div></div>
+<script>
+(function(){
+  var base = 'https://mefwjfaqzeeoojyveocb.supabase.co/storage/v1/object/public/retreat-app';
+  fetch(base + '/app.html?cb=' + Date.now(), { cache: 'no-store' })
+    .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+    .then(function(html){ document.open(); document.write(html); document.close(); })
+    .catch(function(e){
+      var el = document.getElementById('st');
+      el.className = 'err';
+      el.innerHTML = 'Could not load the portal right now. Check your connection and pull to refresh.<br><br><a style="color:#FFCF33" href="javascript:location.reload()">Try again</a>';
+    });
+})();
+</script>
+</body>
+</html>
