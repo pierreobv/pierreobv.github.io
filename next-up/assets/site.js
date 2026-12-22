@@ -17,10 +17,10 @@ var ptr={x:null,y:null};
 var LOOK={
   bell:{w:860,o:{shape:'bell',per:8.5,lw:2.4,ground:0,cut:.735,shadow:[.60,.815,.40,.07],cam:{ro:[0,1.75,7.2],ta:[0,.66,0],fov:.205,near:4.5,far:10}}},
   mic:{w:520,o:{shape:'mic',per:8.5,lw:2.4,ground:1,A:[-.35,.03,0,0],cam:{ro:[0,.4,9],ta:[0,-.35,0],fov:.27,near:5,far:13}}},
-  robot:{w:640,o:{shape:'robot',per:8.5,lw:2.4,ground:0,A:[-.38,.02,-.03,1],B:[-1,0,.5,0],cam:{ro:[0,.1,8],ta:[0,-.16,0],fov:.2,near:5,far:11}}},
-  robot2:{w:640,o:{shape:'robot',per:8.5,lw:2.4,ground:0,A:[-.3,.02,.03,1],B:[-.7,0,.1,0],cam:{ro:[0,.1,8],ta:[0,-.16,0],fov:.2,near:5,far:11}}},
+  robot:{w:640,o:{shape:'robot',cap:.835,per:8.5,lw:2.4,ground:0,A:[-.38,.02,-.03,1],B:[-1,0,.5,0],cam:{ro:[0,.1,8],ta:[0,-.16,0],fov:.2,near:5,far:11}}},
+  robot2:{w:640,o:{shape:'robot',cap:.835,per:8.5,lw:2.4,ground:0,A:[-.3,.02,.03,1],B:[-.7,0,.1,0],cam:{ro:[0,.1,8],ta:[0,-.16,0],fov:.2,near:5,far:11}}},
   'switch':{w:520,o:{shape:'switch',per:8.5,lw:2.4,ground:0,A:[.26,0,0,0],cam:{ro:[1.9,.9,11],ta:[0,0,0],fov:.225,near:7,far:15}}},
-  coin:{w:620,o:{shape:'coin',per:8,lw:2.4,ground:1,A:[0,-.1,0,0],cam:{ro:[0,.2,9],ta:[0,0,0],fov:.215,near:6,far:12}}}
+  coin:{w:620,o:{shape:'coin',per:8,lw:2.4,ground:1,A:[0,-.1,0,0],cam:{ro:[0,.2,9],ta:[0,0,0],fov:.25,near:6,far:12}}}
 };
 var props={},raf=0,last=0,slow=0;
 function near(a,b,e){return Math.abs(a-b)<(e||.006);}
@@ -162,7 +162,7 @@ function small(){return W.innerWidth<=760;}
 function load(){if(!fr.src)fr.src=fr.getAttribute('data-src');}
 if('IntersectionObserver' in W)new IntersectionObserver(function(es,o){if(es[0].isIntersecting&&!small()){load();o.disconnect();}},{rootMargin:'900px 0px'}).observe(dev);
 function demo(f,go){var t=0;(function w(){var n=null;try{n=f.contentWindow&&f.contentWindow.NUDEMO&&f.contentWindow.NU&&f.contentWindow.document.querySelector('.add,.fab,nav')?f.contentWindow.NUDEMO:null;}catch(e){}if(n)go(n);else if(t++<80)setTimeout(w,100);})();}
-$$('[data-cue]').forEach(function(b){b.addEventListener('click',function(){load();var r=dev.getBoundingClientRect();if(r.bottom>W.innerHeight+30)dev.scrollIntoView({block:'end',behavior:calm?'auto':'smooth'});var c=b.getAttribute('data-cue');setTimeout(function(){demo(fr,function(n){if(c==='tell')n.tell('Make it shorter');else n[c]();});},450);});});
+$$('[data-cue]').forEach(function(b){b.addEventListener('click',function(){load();var r=dev.getBoundingClientRect();if(r.bottom>W.innerHeight+4||r.top<60)$('.cues').scrollIntoView({block:'start',behavior:calm?'auto':'smooth'});var c=b.getAttribute('data-cue');setTimeout(function(){demo(fr,function(n){if(c==='tell')n.tell('Make it shorter');else n[c]();});},450);});});
 var back=null;
 function openSheet(){sheet.innerHTML='<div class="top"><button type="button" data-x>Close</button><button type="button" data-say>Say the note from the film</button></div><iframe title="NEXT Up, a demo with invented people" src="demo/"></iframe>';sheet.hidden=false;R.style.overflow='hidden';back=D.activeElement;history.pushState({sheet:1},'');
   $('[data-x]',sheet).addEventListener('click',function(){history.back();});$('[data-say]',sheet).addEventListener('click',function(){demo($('iframe',sheet),function(n){n.say();});});$('[data-x]',sheet).focus();}

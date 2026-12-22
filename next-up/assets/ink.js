@@ -4,7 +4,7 @@
 'use strict';
 var LIB=`#version 300 es
 precision highp float;precision highp int;
-uniform vec2 R;uniform vec3 uRo,uTa,uL;uniform float uFov,uNear,uFar,uTone,uLw,uBend;uniform vec4 A,B;
+uniform vec2 R;uniform vec3 uRo,uTa,uL;uniform float uFov,uNear,uFar,uTone,uLw,uBend,uCap;uniform vec4 A,B;
 out vec4 o_;
 float sat(float x){return clamp(x,0.,1.);}
 float ss(float a,float b,float x){float t=sat((x-a)/(b-a));return t*t*(3.-2.*t);}
@@ -20,7 +20,7 @@ vec3 yz(vec3 p){return vec3(p.x,-p.z,p.y);}vec3 xz(vec3 p){return vec3(-p.z,p.y,
 float cyly(vec3 p,float r,float h,float b){return cylz(yz(p),r,h,b);}
 void u(inout float d,inout float m,float e,float k){if(e<d){d=e;m=k;}}
 `;
-/* materials: 1 mid, 2 dark, 3 solid gold, 4 solid black, 5 light, 7 chrome */
+/* materials: 1 mid, 2 dark, 3 solid gold, 4 black that catches light, 5 light, 7 chrome, 8 solid black */
 var SH={
 bell:`float map(vec3 p,out float m){float d=1e3;m=1.;
  u(d,m,cyly(p-vec3(0,.085,0),1.2,.085,.05),2.);u(d,m,cyly(p-vec3(0,.215,0),1.07,.06,.045),5.);
@@ -38,9 +38,9 @@ mic:`float map(vec3 p,out float m){float d=1e3;m=1.;vec3 q=rx(ry(p-vec3(0,.5,0),
 /* A: yaw, pitch, roll, awake. B.x: where the eyes look, B.y: lids */
 robot:`float map(vec3 p,out float m){float d=1e3;m=1.;vec3 q=rz(rx(ry(p,A.x),A.y),A.z);vec3 s=vec3(abs(q.x),q.yz);
  float w=.78,h=.7;u(d,m,rbox(q,vec3(w,h,.6),.2),1.);
- u(d,m,rbox(q-vec3(0,.06,.6),vec3(w*.8,h*.56,.09),.09),4.);
+ u(d,m,rbox(q-vec3(0,.06,.6),vec3(w*.8,h*.56,.09),.09),8.);
  vec3 e=vec3(abs(q.x-B.x*.05)-w*.4,q.y-.14-B.z*.04,q.z-.7);float ey=ell(e,vec3(.165,.165,.06));ey=max(ey,abs(e.y)-mix(.165,.028,B.y));u(d,m,ey,3.);
- float pu=length(vec2(q.x-B.x*.11-sign(q.x)*w*.4,q.y-.14-B.z*.08))-.055;u(d,m,max(max(pu,abs(q.z-.75)-.03),abs(e.y)-mix(.165,.02,B.y)),4.2);
+ float pu=length(vec2(q.x-B.x*.11-sign(q.x)*w*.4,q.y-.14-B.z*.08))-.055;u(d,m,max(max(pu,abs(q.z-.75)-.03),abs(e.y)-mix(.165,.02,B.y)),8.2);
  if(A.w>.5){vec3 k=q-vec3(0,-.17,.7);u(d,m,max(ell(k,vec3(.3,.17,.05)),k.y),3.);}else u(d,m,rbox(q-vec3(0,-.24,.7),vec3(.2,.03,.04),.02),3.);
  u(d,m,cylz(xz(s-vec3(w+.06,.05,0)),.2,.1,.05),2.);u(d,m,cylz(xz(s-vec3(w+.15,.05,0)),.11,.09,.04),5.);
  u(d,m,cap(q,vec3(0,h,0),vec3(0,h+.42,0),.04,.03),2.);u(d,m,ell(q-vec3(0,h+.5,0),vec3(.12)),5.);
@@ -67,8 +67,8 @@ void main(){vec2 fc=gl_FragCoord.xy;vec3 f=normalize(uTa-uRo),r=normalize(vec3(-
  vec3 hh=normalize(L-d);float sp=pow(sat(dot(n,hh)),38.),nv=sat(-dot(n,d)),rim=pow(1.-nv,3.)*sat(n.y*.4+.5+n.x*.4);int k=int(m);
  float base=.07+.9*sat(nl*.9+.1)*(.18+.82*sh)*(.35+.65*ao)+.12*ao,g=k==2?.42:k==5?1.3:.92;
  float T=base*g+sp*sh*(k==2?.9:.45)+rim*.22*ao;
- if(k==3)T=1.2;if(k==4)T=sp*.8;
- T=mix(T,ss(.05,.95,T),.7);
+ if(k==3)T=1.2;if(k==4)T=sp*.8;if(k==8)T=-.3;
+ T=mix(T,ss(.05,.95,T),.7);if(k<3)T=min(T,uCap);
  if(k==7){vec3 q=reflect(d,n);float el=asin(clamp(q.y,-1.,1.)),az=atan(q.x,q.z),la=atan(uL.x,uL.z);
   float side=cos(az-la);
   float sky=mix(.16,1.02,ss(-.55,.8,side))*mix(1.,.62,ss(.5,1.45,el));
@@ -121,7 +121,7 @@ function Prop(cv,o){
     if(!self.ready||dead||gl.isContextLost())return;size();var c=o.cam,D=self.dpr,cut=o.cut==null?1e5:o.cut*H,s=o.shadow;
     gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,gw,gh);gl.useProgram(P1);
     gl.uniform2f(U['0R'],gw,gh);gl.uniform3fv(U['0uRo'],c.ro);gl.uniform3fv(U['0uTa'],c.ta);gl.uniform3fv(U['0uL'],self.light);gl.uniform1f(U['0uFov'],c.fov);gl.uniform1f(U['0uNear'],c.near||.5);gl.uniform1f(U['0uFar'],c.far||20);
-    gl.uniform1f(U['0uTone'],o.tone||0);gl.uniform1f(U['0uLw'],(o.lw||2.2)*D*gw/W);gl.uniform1f(U['0uBend'],o.bend==null?1:o.bend);if(U['0A'])gl.uniform4fv(U['0A'],self.A);if(U['0B'])gl.uniform4fv(U['0B'],self.B);
+    gl.uniform1f(U['0uTone'],o.tone||0);gl.uniform1f(U['0uCap'],o.cap||9);gl.uniform1f(U['0uLw'],(o.lw||2.2)*D*gw/W);gl.uniform1f(U['0uBend'],o.bend==null?1:o.bend);if(U['0A'])gl.uniform4fv(U['0A'],self.A);if(U['0B'])gl.uniform4fv(U['0B'],self.B);
     gl.disable(gl.BLEND);gl.drawArrays(gl.TRIANGLES,0,3);
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,H);gl.useProgram(P2);gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniform1i(U['1G'],0);
     gl.uniform2f(U['1R'],W,H);gl.uniform2f(U['1Q'],gw,gh);gl.uniform1f(U['1per'],(o.per||9)*D);gl.uniform1f(U['1uDpr'],D);gl.uniform1f(U['1uEdge'],(o.edge||1.15)*D);gl.uniform1f(U['1uGround'],self.ground!=null?self.ground:(o.ground||0));gl.uniform1f(U['1uCut'],cut);

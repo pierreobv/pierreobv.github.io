@@ -142,8 +142,8 @@ section{position:relative}
 /* ---------- the real app ---------- */
 .try{padding-block:clamp(72px,10.5vw,170px) clamp(48px,6vw,96px)}
 .try .lead{margin-top:1.2em}
-.cues{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(24px,2.6vw,40px)}
-.device{position:relative;margin:clamp(28px,3.2vw,52px) auto 0;width:min(100% - var(--pad)*2,1440px);height:clamp(560px,84svh,860px);background:#242426;overflow:hidden}
+.cues{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(24px,2.6vw,40px);scroll-margin-top:18px}
+.device{position:relative;margin:26px auto 0;width:min(100% - var(--pad)*2,1440px);height:clamp(520px,100svh - 190px,900px);background:#242426;overflow:hidden}
 .device iframe{width:100%;height:100%;color-scheme:dark}
 .curtain{display:none}
 .note{margin-top:22px;font-size:17px;line-height:1.45}
@@ -201,7 +201,7 @@ section{position:relative}
 
 /* ---------- price ---------- */
 .price{padding-block:clamp(72px,9vw,150px)}
-.coin{position:relative;width:min(100%,540px);aspect-ratio:1;margin-inline:auto}
+.coin{position:relative;width:min(100%,620px);aspect-ratio:1;margin-inline:auto}
 .bills{display:flex;margin-top:clamp(28px,3.4vw,56px)}
 .tab{min-height:50px;padding:0 22px;font-weight:800;font-size:18px;border:3px solid var(--ink);letter-spacing:-.025em}
 .tab+.tab{border-left:0}.tab.on{background:var(--ink);color:var(--gold)}
@@ -245,7 +245,7 @@ footer p{max-width:58em;font-size:16px}
 @media (max-width:860px){
   .bar nav{display:none}.bar .btn{margin-left:auto}
   .two{grid-template-columns:1fr}
-  .switch{width:min(74vw,340px)}.coin{width:min(82vw,400px)}
+  .switch{width:min(74vw,340px)}.coin{width:min(90vw,460px)}
   .facts{grid-template-columns:1fr 1fr}
   .plans{grid-template-columns:1fr}.plans>div+div{border-left:0;padding-left:0;border-top:3px solid}.plans>div{padding:20px 0 22px}
   .rows li,.undo{grid-template-columns:1fr;padding-block:22px}.rows div,.undo div{justify-content:flex-start;min-height:50px}
