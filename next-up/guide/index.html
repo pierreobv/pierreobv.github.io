@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NEXT Up on your phone | Guide for iPhone and Android</title>
+<meta name="description" content="How to put NEXT Up on your home screen, and how to make the button that turns a spoken thought into a task. For iPhone and Android.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="canonical" href="https://pierreobv.github.io/next-up/guide/">
+<meta property="og:title" content="NEXT Up on your phone">
+<meta property="og:description" content="One press, you talk, the phone goes back in your pocket.">
+<meta property="og:image" content="https://pierreobv.github.io/next-up/assets/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/img/icon-48.png">
+<link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+<link rel="preload" href="../assets/font/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=1">
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+  <a class="word" href="../" aria-label="NEXT Up, the front page"><img src="../assets/img/icon-48.png" alt="" width="28" height="28"><span>NEXT <b>Up</b></span></a>
+  <nav aria-label="On this page"><a href="#home">Home screen</a><a href="#button">The button</a><a href="#iphone">iPhone</a><a href="#android">Android</a><a href="#help">Help</a></nav>
+  <a class="btn small" href="../#get">Get it free</a>
+</header>
+<main id="main">
+
+<section class="ghero g">
+  <div class="in">
+    <h1>Talk to<br>your list.</h1>
+    <p class="lead">One press, you talk, the phone goes back in your pocket. This is how you set it up, on iPhone and Android. You need <a href="../#get">your own NEXT Up</a> first.</p>
+    <p class="go"><a class="btn" href="#iphone">I have an iPhone</a><a class="btn o" href="#android">I have an Android</a></p>
+  </div>
+  <img class="gmic" src="../assets/img/mic.webp" alt="" width="520" height="760">
+</section>
+
+<section class="gs k" id="home">
+  <div class="in">
+    <h2>First, put it on your home screen</h2>
+    <div class="cols">
+      <div><h3>iPhone</h3><ol class="steps"><li>Open the link to your NEXT Up in <b>Safari</b> and sign in to Claude.</li><li>Press <b>Share</b>, then <b>Add to Home Screen</b>.</li><li>Open it from there and press <b>Switch on</b>. Claude asks once whether it may use your mail, calendar and Teams on this phone.</li></ol></div>
+      <div><h3>Android</h3><ol class="steps"><li>Open the link to your NEXT Up in <b>Chrome</b> and sign in to Claude.</li><li>Press the three dots, then <b>Add to Home screen</b>.</li><li>Open it from there and press <b>Switch on</b>. Claude asks once whether it may use your mail, calendar and Teams on this phone.</li></ol></div>
+    </div>
+    <p class="note">On your computer: open NEXT Up in the Claude desktop app and choose <b>Install as app</b> in its menu. It gets its own window and icon. This is a beta feature, and on Enterprise plans your admin has to switch it on.</p>
+  </div>
+</section>
+
+<section class="gs g" id="button">
+  <div class="in">
+    <h2>Then, the button that listens</h2>
+    <p class="lead">It takes about ten minutes to make, once. Two things to have ready:</p>
+    <div class="cols">
+      <div><h3>The number of your inbox</h3><p>On your phone, open NEXT Up and go to <b>Lists, Settings, Phone button</b>. The steps below stand there as well, with Copy buttons and with your own number filled in. Copy the text from there.</p></div>
+      <div><h3>Your monday.com key</h3><p>On your computer, open monday.com. Click your picture at the top right, then <b>Developers, API token, Show</b>. Copy it. Do not press Regenerate. Get it to your phone in a private note, and delete the note when you are done.</p></div>
+    </div>
+    <p class="note"><b>The key works like a password.</b> Never put it in a chat, and never share the finished button with anyone, because the key is inside it.</p>
+  </div>
+</section>
+
+<section class="gs k" id="iphone">
+  <div class="in">
+    <h2>iPhone</h2>
+    <ol class="steps big">
+      <li>Open <b>Shortcuts</b>, press <b>+</b> and name it NEXT Up.</li>
+      <li>Add <b>Dictate Text</b>. Set your language, and <b>Stop Listening</b> to <b>After Pause</b>.</li>
+      <li>Add <b>Get Contents of URL</b> with this address: <button type="button" class="code" data-copy="https://api.monday.com/v2">https://api.monday.com/v2</button></li>
+      <li>Open its arrow. Method: <b>POST</b>. Headers: one with the name <button type="button" class="code" data-copy="Authorization">Authorization</button> and your key as the value.</li>
+      <li>Request Body: <b>JSON</b>. Add a Text field <button type="button" class="code" data-copy="query">query</button> and paste the text from your NEXT Up.</li>
+      <li>Add a Dictionary field <button type="button" class="code" data-copy="variables">variables</button>. In it, add a Text field <button type="button" class="code" data-copy="b">b</button> with the variable <b>Dictated Text</b>.</li>
+      <li>Add <b>Show Notification</b> with the words: Saved to NEXT Up.</li>
+      <li>Press play, say a test note, and choose <b>Always Allow</b>.</li>
+    </ol>
+    <h3>Where to put it</h3>
+    <ul class="places">
+      <li><b>Home Screen.</b> Hold the shortcut, Share, Add to Home Screen.</li>
+      <li><b>Action button.</b> Settings, Action Button, Shortcut.</li>
+      <li><b>A double tap on the back.</b> Settings, Accessibility, Touch, Back Tap.</li>
+      <li><b>Lock Screen.</b> Hold it, Customise, add Shortcut.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="gs g" id="android">
+  <div class="in">
+    <h2>Android</h2>
+    <ol class="steps big">
+      <li>Install <b>MacroDroid</b> from the Play Store. The free version is enough.</li>
+      <li>Press <b>Add Macro</b> and name it NEXT Up.</li>
+      <li>Triggers: <b>Shortcut Launched</b>.</li>
+      <li>Actions: <b>Voice Input</b>. Set your language. Save the words in a new text variable called <button type="button" class="code" data-copy="note">note</button>.</li>
+      <li>Actions: <b>HTTP Request</b>. Method <b>POST</b>, with this address: <button type="button" class="code" data-copy="https://api.monday.com/v2">https://api.monday.com/v2</button></li>
+      <li>Header Params: one with the name <button type="button" class="code" data-copy="Authorization">Authorization</button> and your key as the value.</li>
+      <li>Content Body: <b>application/json</b>, and paste the text from your NEXT Up.</li>
+      <li>In that text, take out the word NOTE, leave the quotes, and put the variable <b>note</b> in its place.</li>
+      <li>Actions: <b>Popup Message</b> with the words: Saved to NEXT Up. Save the macro.</li>
+      <li>Hold an empty spot on your home screen, then <b>Widgets, MacroDroid, MacroDroid Shortcut</b>, and pick NEXT Up. Press it, say a test note and allow the microphone.</li>
+    </ol>
+    <p class="note">The iPhone button is the one we use every day. The Android one is newer, so menu names can differ. If a step looks different, send Claude a screenshot without your key in it.</p>
+  </div>
+</section>
+
+<section class="gs k" id="help">
+  <div class="in">
+    <h2>See if it works</h2>
+    <p class="lead">Press the button and say something. Then open NEXT Up, go to Settings, Phone button, and press <b>Look for my note</b>.</p>
+    <dl class="facts">
+      <div><dt>Claude does nothing in the app.</dt><dd>It is not switched on for that device. Look in Settings, under Claude on this device.</dd></div>
+      <div><dt>My phone note does not arrive.</dt><dd>Look at the inbox in monday.com. If the note is there, switch on monday.com in the app's Settings. If it is not, check the key and the number in the button.</dd></div>
+      <div><dt>It writes in the wrong tone.</dt><dd>Go back to the chat where you installed it and tell Claude how you write.</dd></div>
+      <div><dt>I want it to work differently.</dt><dd>Same chat. Say what you want changed. It is your copy.</dd></div>
+      <div><dt>I hit my Claude limit.</dt><dd>Every look at a task counts. Switch off "Claude prepares new tasks" in Settings, and press "Let Claude look" when you want it.</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+<footer class="k">
+  <div class="in"><p class="links"><a href="../">NEXT Up, the front page</a><a href="https://github.com/pierreobv/pierreobv.github.io/tree/main/next-up">The code on GitHub</a></p></div>
+  <div class="strip"><a href="https://next.io"><img src="../assets/img/next-io.svg" alt="NEXT.io" width="143" height="40"></a><span class="five all" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+</footer>
+<script>
+document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;var t=b.getAttribute('data-copy'),was=b.textContent;function ok(){b.textContent='Copied';setTimeout(function(){b.textContent=was;},1200);}try{navigator.clipboard.writeText(t).then(ok,function(){var r=document.createRange();r.selectNodeContents(b);var s=getSelection();s.removeAllRanges();s.addRange(r);});}catch(x){}});
+if(/Android/i.test(navigator.userAgent)){var g=document.querySelectorAll('.ghero .btn');g[0].parentNode.insertBefore(g[1],g[0]);g[1].classList.remove('o');g[0].classList.add('o');}
+</script>
+</body>
+</html>

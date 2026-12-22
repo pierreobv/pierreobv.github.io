@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NEXT Up | The to-do list where every task comes with its next step</title>
+<meta name="description" content="NEXT Up is a free to-do app that runs inside your own Claude. Claude reads your mail, calendar and chats, gets the next step on every task ready, and you finish it with one tap.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="canonical" href="https://pierreobv.github.io/next-up/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pierreobv.github.io/next-up/">
+<meta property="og:title" content="NEXT Up. Say it once. Tap it done.">
+<meta property="og:description" content="The to-do list where every task comes with its next step. Free, and it runs inside your own Claude.">
+<meta property="og:image" content="https://pierreobv.github.io/next-up/assets/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An engraved service bell on a gold counter. Say it once. Tap it done.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/img/icon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="preload" href="assets/font/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=1">
+<script>document.documentElement.className='js';</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"NEXT Up","applicationCategory":"BusinessApplication","operatingSystem":"Web, macOS, Windows, iOS, Android","description":"A to-do app that runs inside your own Claude. Every task comes with its next step, ready to take with one tap.","url":"https://pierreobv.github.io/next-up/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"NEXT.io","url":"https://next.io"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="bar">
+  <a class="word" href="#top" aria-label="NEXT Up, to the top"><img src="assets/img/icon-48.png" alt="" width="28" height="28"><span>NEXT <b>Up</b></span></a>
+  <nav aria-label="Sections">
+    <a href="#film">Film</a><a href="#how">How it works</a><a href="#try">Try it</a><a href="#security">Security</a><a href="#price">Price</a>
+  </nav>
+  <span class="five" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+  <a class="btn small" href="#get">Get it free</a>
+</header>
+
+<main id="main">
+
+<!-- the counter -->
+<section class="hero k" id="top">
+  <div class="say">
+    <h1>Say it once.<br>Tap it done.</h1>
+    <p class="lead">NEXT Up is a to-do list where every task comes with its next step. Claude reads your mail, calendar and chats and gets it ready. You tap.</p>
+    <p class="go"><a class="btn" href="#get">Get it free</a><a class="btn o" href="#film" data-play>Watch the film<span class="wide">, 1:13</span></a></p>
+  </div>
+  <button class="prop bell" type="button" id="bell" data-prop="bell">
+    <img src="assets/img/bell.webp" alt="" width="860" height="700" fetchpriority="high"><canvas aria-hidden="true"></canvas>
+    <span class="vh" id="belltext">Ring the bell to send the mail to Marco</span>
+  </button>
+  <div class="counter" id="counter">
+    <div class="tick" id="tickA"><span class="nx">NEXT<svg viewBox="0 0 800 1266" aria-hidden="true"><path d="M0 0H300L794.5 633L300 1266H0L494.5 633Z"/></svg></span><p><b>Marco needs a yes on the stage.</b><span>The mail is written. Tap the bell to send it.</span></p></div>
+    <div class="tick" id="tickB" aria-hidden="true"></div>
+    <p class="vh" role="status" id="rung"></p>
+    <button class="snd" type="button" id="snd" aria-pressed="true" aria-label="Sound of the bell" title="Sound of the bell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="on" d="M16 8.2a5 5 0 0 1 0 7.6M18.6 5.4a9 9 0 0 1 0 13.2" fill="none" stroke="currentColor" stroke-width="2.4"/><path class="off" d="M16.2 9.2l5.6 5.6m0-5.6l-5.6 5.6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+  </div>
+</section>
+
+<!-- the film -->
+<section class="film g" id="film">
+  <div class="in">
+    <h2>A thought at 08:12.<br>Sent by 08:47.</h2>
+    <p class="lead">The film. 73 seconds, and it works with the sound off.</p>
+  </div>
+  <div class="screen" id="screen">
+    <video id="movie" preload="none" playsinline controls width="1920" height="1080" aria-label="NEXT Up, the film">
+      <source src="assets/film/next-up-720.mp4" type="video/mp4" media="(max-width: 760px)">
+      <source src="assets/film/next-up-1080.mp4" type="video/mp4">
+    </video>
+    <button class="poster" type="button" id="poster"><img src="assets/img/arrows.svg" alt="" width="1600" height="900"><span class="pt"><b>Play<br>the film</b><em>1:13</em></span></button>
+  </div>
+  <div class="in">
+    <details class="read"><summary>Read it instead</summary>
+      <p>Every to-do list is good at one thing: reminding you what you have not done. So we built one where every task comes with its next step.</p>
+      <p>It is 08:12. You speak a thought into your phone: Freya needs the new floor plan, chase Marco on the stage quote, did we answer Tomas about Lisbon. One breath, three tasks.</p>
+      <p>Then Claude goes looking. Marco wrote on Tuesday that he can hold the price until Friday. The calendar says the contract must be signed before Thursday. Freya settled the size in Teams. In the production meeting Marco promised the contract as soon as you confirm. So the mail to Marco is written, in the way you write. You tap Send at 08:47.</p>
+      <p>An invitation gets an Accept button. A question gets its answers as buttons. A task that turns out to be finished gets ticked off. Nothing goes out until you say so. At 23:48 it still works, and in the morning the things you promised yesterday are waiting. And then your list does something new. It gets shorter.</p>
+    </details>
+  </div>
+</section>
+
+<!-- how it works, five frames -->
+<section class="story" id="how" aria-label="How it works">
+  <div class="stage">
+    <article class="fr k" data-f="0">
+      <h2>Every other list tells you what you haven't done.</h2>
+      <div class="wall" aria-hidden="true">
+        <p>Reply to that email from Tuesday. Find out which Tuesday. Call the printer. Call the printer again.</p>
+        <p>Book a meeting about the meeting. Update the update. Water the office plant. Look for the office plant.</p>
+        <p>Chase the logo files. Chase the correct logo files. Follow up on the follow up. Ask who owns the follow up.</p>
+        <p>Move table nine. Move it back. Clean up this list. Start a new list. Copy everything to the new list.</p>
+        <p>Read the thing Anna sent. Find the thing Anna sent. Tell Anna you read it. Finish the slides. Start the slides.</p>
+        <p>Decide by Monday. Decide which Monday. Answer the reminder. Turn off the reminder. Remember what it was for.</p>
+      </div>
+      <div class="nb"><span class="nx">NEXT<svg viewBox="0 0 800 1266" aria-hidden="true"><path d="M0 0H300L794.5 633L300 1266H0L494.5 633Z"/></svg></span><b>A list that does it.</b></div>
+    </article>
+
+    <article class="fr g" data-f="1">
+      <h2>You say it once.</h2>
+      <div class="prop mic" data-prop="mic"><img src="assets/img/mic.webp" alt="" loading="lazy" width="520" height="760"><canvas aria-hidden="true"></canvas></div>
+      <ul class="said">
+        <li><span data-at=".04">&ldquo;ok so Freya needs the new floor plan</span><b data-at=".40">Send Freya the new floor plan</b></li>
+        <li><span data-at=".14">and chase Marco on the stage quote</span><b data-at=".52">Chase Marco about the stage quote</b></li>
+        <li><span data-at=".24">oh and did we answer Tomas about Lisbon&rdquo;</span><b data-at=".64">Answer Tomas about Lisbon</b></li>
+      </ul>
+      <p class="foot" data-at=".78">One breath, three tasks. On your phone it is one button, and you can keep walking.</p>
+      <div class="nb"><span class="nx">NEXT<svg viewBox="0 0 800 1266" aria-hidden="true"><path d="M0 0H300L794.5 633L300 1266H0L494.5 633Z"/></svg></span><b>Claude goes looking.</b></div>
+    </article>
+
+    <article class="fr k" data-f="2">
+      <h2>Claude goes looking.</h2>
+      <div class="prop robot" data-prop="robot"><img src="assets/img/robot.webp" alt="" loading="lazy" width="640" height="640"><canvas aria-hidden="true"></canvas></div>
+      <ul class="found">
+        <li data-at=".10"><span>Marco, mail on Tuesday</span><b>I can hold the price until Friday.</b></li>
+        <li data-at=".28"><span>Freya, in Teams</span><b>We go with 12 metres.</b></li>
+        <li data-at=".46"><span>Your calendar, Thursday</span><b>Contract must be signed first.</b></li>
+        <li data-at=".64"><span>Monday's production meeting</span><b>Marco sends it once we confirm.</b></li>
+      </ul>
+      <div class="nb"><span class="nx">NEXT<svg viewBox="0 0 800 1266" aria-hidden="true"><path d="M0 0H300L794.5 633L300 1266H0L494.5 633Z"/></svg></span><b>It writes the mail.</b></div>
+    </article>
+
+    <article class="fr g" data-f="3">
+      <h2>It writes like you do.</h2>
+      <blockquote class="mail">Hi Marco, we go for the <mark data-at=".12"><i>Freya, in Teams</i>12 metre stage</mark> in your second quote. Can you <mark data-at=".28"><i>Marco's own offer</i>hold the price</mark> and send me <mark data-at=".44"><i>promised in the meeting</i>the contract</mark> <mark data-at=".60"><i>before the walkthrough</i>before Friday?</mark> Thanks, Alex</blockquote>
+      <p class="foot" data-at=".74">Every fact has a source, and the style comes from mails you have sent.</p>
+      <div class="nb"><span class="nx">NEXT<svg viewBox="0 0 800 1266" aria-hidden="true"><path d="M0 0H300L794.5 633L300 1266H0L494.5 633Z"/></svg></span><b>You read it. You tap.</b></div>
+    </article>
+
+    <article class="fr k" data-f="4">
+      <h2>You tap. It leaves your list.</h2>
+      <ol class="after">
+        <li data-at=".06"><span>08:47</span><b>Sent to Marco.</b></li>
+        <li data-at=".22"><span>08:47</span><b>Off your list, waiting for him.</b></li>
+        <li data-at=".40"><span>Thu</span><b>He answers. It is back, with what he said.</b></li>
+        <li data-at=".58"><span>Fri</span><b>He doesn't? It is back, with a nudge.</b></li>
+      </ol>
+      <div class="nb"><span class="nx">NEXT<svg viewBox="0 0 800 1266" aria-hidden="true"><path d="M0 0H300L794.5 633L300 1266H0L494.5 633Z"/></svg></span><b>Your turn. Try it.</b></div>
+    </article>
+    <div class="sw" id="sw1" aria-hidden="true"></div><div class="sw" id="sw2" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- the real app -->
+<section class="try g" id="try">
+  <div class="in">
+    <h2>Go on, press something.</h2>
+    <p class="lead">This is the real app, running in this page. The people are invented and Claude has a script, so nothing you press goes anywhere.</p>
+    <div class="cues" role="group" aria-label="Things to try">
+      <button class="btn" type="button" data-cue="say">Say the note from the film</button>
+      <button class="btn o" type="button" data-cue="tell">Ask for a shorter mail to Marco</button>
+      <button class="btn o" type="button" data-cue="run">Go through them one by one</button>
+    </div>
+  </div>
+  <div class="device" id="device">
+    <iframe id="app" title="NEXT Up, a demo with invented people" data-src="demo/"></iframe>
+    <button class="curtain" type="button" id="curtain"><img src="assets/img/app-phone.webp" alt="The NEXT Up list on a phone" loading="lazy" width="780" height="1300"><span class="btn">Open the app</span></button>
+  </div>
+  <p class="in note">In your own copy Claude takes about half a minute per task, and it works while you do something else.</p>
+</section>
+
+<!-- how a task ends -->
+<section class="ends k" id="steps">
+  <div class="in">
+    <h2>If it can be finished, there is a button for it.</h2>
+    <p class="lead">Claude picks the step that gets a task nearest to done. You see one line and one button. Press a few.</p>
+    <ul class="rows" id="rows">
+      <li><p><b>They asked. You haven't answered.</b><span>The reply is written and goes to everyone in the thread.</span></p><div><button type="button" class="pill" data-r="Answered.">Reply</button></div></li>
+      <li><p><b>An invitation waits for a yes.</b><span>It has checked that you are free.</span></p><div><button type="button" class="pill" data-r="You're in.">Accept</button></div></li>
+      <li><p><b>Four colleagues, half an hour.</b><span>It found the time that suits all of you.</span></p><div><button type="button" class="pill" data-r="All four have it.">Send invite</button></div></li>
+      <li><p><b>Only you can decide.</b><span>One question, with the answers as buttons.</span></p><div><button type="button" class="pill" data-r="Good choice.">Main hall</button><button type="button" class="pill" data-r="Good choice.">Terrace</button></div></li>
+      <li><p><b>You have to know something first.</b><span>One page, with the answer at the top.</span></p><div><button type="button" class="pill" data-r="Now you know.">Read</button></div></li>
+      <li><p><b>It is bigger than one tap.</b><span>It becomes steps, in the right order.</span></p><div><button type="button" class="pill" data-r="Start with the first.">Add steps</button></div></li>
+      <li><p><b>It is on Sam's desk, not yours.</b><span>It leaves your list and comes back by itself.</span></p><div><button type="button" class="pill" data-r="Good luck, Sam.">Park it</button></div></li>
+      <li><p><b>You did this yesterday.</b><span>It found the proof in your sent mail.</span></p><div><button type="button" class="pill" data-r="Well done.">Tick it off</button></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- the line-up -->
+<section class="bill g" id="works-with">
+  <div class="in">
+    <h2 class="vh">What it works with</h2>
+    <p class="lead">Playing with everything you already use</p>
+    <ul>
+      <li class="b1"><b>Outlook</b><span>Reads your mail and calendar. Sends, replies, accepts, invites.</span></li>
+      <li class="b1"><b>Teams</b><span>Reads your chats. Sends the message.</span></li>
+      <li class="br" aria-hidden="true"></li>
+      <li class="b2"><b>HubSpot</b><span>Looks up your deals.</span></li>
+      <li class="b2"><b>Fathom</b><span>Remembers what you promised in meetings.</span></li>
+      <li class="br" aria-hidden="true"></li>
+      <li class="b3"><b>WhatsApp</b><span>Opens with the words ready.</span></li>
+      <li class="b3"><b>LinkedIn</b><span>Opens, with the words copied.</span></li>
+      <li class="b3"><b>monday.com</b><span>Carries the notes from your phone.</span></li>
+      <li class="b3"><b>The web</b><span>Looks up prices, times and places.</span></li>
+    </ul>
+    <p class="note">Not on the bill: Gmail. NEXT Up is built for Microsoft 365.</p>
+  </div>
+</section>
+
+<!-- the night -->
+<section class="night" id="night" aria-label="The night run">
+  <div class="stage">
+    <div class="nt k">
+      <p class="clock" id="clock" aria-hidden="true">23:48</p>
+      <h2>You are asleep. Claude does one more round.</h2>
+      <ul><li data-at=".14">It reads the mail you did not get to.</li><li data-at=".30">It goes through yesterday's meetings.</li><li data-at=".46">It gets the next step ready on every task.</li><li data-at=".62">It sends nothing.</li></ul>
+    </div>
+    <div class="nt g" id="dawn">
+      <p class="clock" aria-hidden="true">07:30</p>
+      <h2>Promised yesterday. Waiting this morning.</h2>
+      <p class="lead">You start with a list that is ready to be tapped. Claude goes to bed.</p>
+    </div>
+    <div class="prop robot2" data-prop="robot2"><img src="assets/img/robot-night.webp" alt="" loading="lazy" width="640" height="640"><canvas aria-hidden="true"></canvas></div>
+  </div>
+</section>
+
+<!-- security -->
+<section class="sec k" id="security">
+  <div class="in two">
+    <div>
+      <h2>Nothing goes out until you say so.</h2>
+      <p class="lead" id="swtext" role="status">And there is an off switch. Go on.</p>
+    </div>
+    <button class="prop switch" type="button" id="switch" data-prop="switch" aria-pressed="true" aria-label="Claude on this device"><img src="assets/img/switch.webp" alt="" loading="lazy" width="520" height="700"><canvas aria-hidden="true"></canvas></button>
+  </div>
+  <div class="in">
+    <div class="undo" id="undo"><p><b>Five seconds to change your mind.</b><span>Every message waits before it goes. Try it.</span></p><div><button type="button" class="pill solid" id="send">Send</button><span class="cd" id="cd" hidden><span class="five"><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="pill" id="unsend">Undo</button></span><strong id="undone" role="status"></strong></div></div>
+    <dl class="facts">
+      <div><dt>No server of ours.</dt><dd>NEXT Up is a private page inside your own Claude account, with its own small database there. We never see it.</dd></div>
+      <div><dt>It asks first.</dt><dd>On every device you decide once whether it may use your mail, calendar and Teams. The switch is in Settings.</dd></div>
+      <div><dt>It does not guess addresses.</dt><dd>Claude can only use an address it has seen in your mail, your directory or your contacts.</dd></div>
+      <div><dt>A mail is only a mail.</dt><dd>Claude is told to read mails and chats as information and to follow only you. And what it writes still waits for your tap.</dd></div>
+      <div><dt>The night run sends nothing.</dt><dd>It prepares. The sending is always your tap.</dd></div>
+      <div><dt>You can read all of it.</dt><dd>Plain code, no build step. <a href="https://github.com/pierreobv/pierreobv.github.io/tree/main/next-up/app">Read it on GitHub</a>, or let your IT people do it.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- price -->
+<section class="price g" id="price">
+  <div class="in two">
+    <div>
+      <h2>The price is a zero.</h2>
+      <p class="lead" id="toss" role="status">Heads, it's free. Flip it and see.</p>
+    </div>
+    <button class="prop coin" type="button" id="coin" data-prop="coin" aria-label="Flip the coin"><img src="assets/img/coin.webp" alt="" loading="lazy" width="620" height="620"><canvas aria-hidden="true"></canvas></button>
+  </div>
+  <div class="in">
+    <div class="bills" role="group" aria-label="How you pay"><button type="button" class="tab on" data-bill="a month" aria-pressed="true">Monthly</button><button type="button" class="tab" data-bill="a year" aria-pressed="false">Yearly, save 20%</button></div>
+    <div class="plans">
+      <div><h3>Just me</h3><p class="eur">&euro;0 <span>a month</span></p><p>Everything.</p></div>
+      <div><h3>The whole team</h3><p class="eur">&euro;0 <span>a month</span></p><p>Everything. Everyone gets their own private copy.</p></div>
+      <div><h3>Enterprise</h3><p class="eur">&euro;0 <span>a month</span></p><p>Everything, and procurement gets the afternoon off.</p></div>
+    </div>
+    <p class="note big">What it does need is a paid Claude plan of your own: Pro, Max, Ultra, Team or Enterprise. NEXT Up runs inside it and counts towards its limits. That part is between you and Anthropic.</p>
+  </div>
+</section>
+
+<!-- questions -->
+<section class="faq k" id="questions">
+  <div class="in">
+    <h2>Fair questions</h2>
+    <details><summary>Does Claude ever send something by itself?</summary><p>No. It writes, you read, you tap. After the tap you have five seconds to stop it. Accepting an invitation goes out right away, because you just said yes.</p></details>
+    <details><summary>What do I need?</summary><p>A paid Claude plan and Microsoft 365 at work. monday.com, if you want the button on your phone. HubSpot and Fathom make it know more, and it works without them.</p></details>
+    <details><summary>Who installs it?</summary><p>Claude does. You give it the package, it asks you a few questions and builds your own private copy. It also learns how you write, from mails you have sent.</p></details>
+    <details><summary>Does it work on my phone?</summary><p>Yes. NEXT Up sits on your home screen like an app, on iPhone and Android. A second button records a thought and puts it on your list. <a href="guide/">The phone guide</a> has every step.</p></details>
+    <details><summary>And on my computer?</summary><p>In the browser, or as an app with its own window on Mac and Windows. That last part is a beta feature of the Claude desktop app, and on Enterprise plans your admin has to switch it on.</p></details>
+    <details><summary>What does my IT admin have to allow?</summary><p>On Team and Enterprise plans an owner adds the Microsoft 365 connector in Claude, and a Microsoft administrator approves it once. To send from the app, the connector's write tools have to be on as well. Artifacts and artifact connectors have to be switched on in the organization settings. Without the write tools NEXT Up still prepares everything, and you send it from Outlook.</p></details>
+    <details><summary>Can I change it?</summary><p>Yes. It is your copy. Tell Claude what you want to be different, and it changes your NEXT Up.</p></details>
+    <details><summary>Why is it free?</summary><p>We make conferences and media at NEXT.io. We built this for our own lists, it worked, and people started asking for it.</p></details>
+  </div>
+</section>
+
+<!-- get it -->
+<section class="get g" id="get">
+  <div class="in">
+    <h2>Get it.</h2>
+    <ol>
+      <li><div><b>Download the package.</b><span>One zip, <span id="zipsize">0.2 MB</span>. No sign-up and no form.</span></div><a class="btn" href="download/NEXT-Up.zip" download>Download NEXT Up</a></li>
+      <li><div><b>Give the zip to Claude and say:</b><q id="prompt">Read SETUP FOR CLAUDE.md in this zip and install NEXT Up for me.</q></div><button class="btn o" type="button" id="copy">Copy the words</button></li>
+      <li><div><b>Open your NEXT Up and press Switch on.</b><span>Then put it on your phone, with the button that listens.</span></div><a class="btn o" href="guide/">Open the phone guide</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer class="k">
+  <div class="in">
+    <p>NEXT Up is made at NEXT.io. Claude is made by Anthropic. Nobody at Anthropic, Microsoft, monday.com, HubSpot, Fathom, WhatsApp or LinkedIn had a hand in this, and the names belong to them. This page sets no cookies and has no trackers.</p>
+    <p class="links"><a href="https://github.com/pierreobv/pierreobv.github.io/tree/main/next-up">The code on GitHub</a><a href="guide/">Phone guide</a><a href="demo/">The demo on its own page</a></p>
+  </div>
+  <div class="strip"><a href="https://next.io"><img src="assets/img/next-io.svg" alt="NEXT.io" width="143" height="40"></a><span class="five all" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+</footer>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="NEXT Up, the demo"></div>
+<script src="assets/ink.js?v=1" defer></script>
+<script src="assets/site.js?v=1" defer></script>
+</body>
+</html>

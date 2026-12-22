@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NEXT Up</title>
+<meta name="claude:search" content="NEXT Up is a private to-do app for one person. It holds one list of tasks, sorted into lists, with steps, notes and dates. Claude looks in the mail, calendar, Teams and meetings of the person who uses it and hands over the next step on each task, ready to take with one tap. A button on the phone turns a spoken thought into a task.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#242426">
+<link rel="preload" href="app/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app/app.css">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions":["shortcuts"]}</script>
+</head>
+<body>
+<div id="app"><div style="max-width:728px;margin:0 auto;padding:36px 32px"><h1>Next up</h1></div></div>
+<noscript>NEXT Up needs JavaScript.</noscript>
+<!-- The app: lib is Preact with htm (preactjs.com, MIT and Apache 2.0), data/context.js holds names, spellings and writing rules. -->
+<script src="lib/preact-htm.js"></script>
+<script src="data/context.js"></script>
+<script src="app/store.js"></script>
+<script src="app/claude.js"></script>
+<script src="app/send.js"></script>
+<script src="app/ui.js"></script>
+</body>
+</html>
