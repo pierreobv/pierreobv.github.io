@@ -218,7 +218,7 @@ section{position:relative}
 .faq details{border-top:3px solid}.faq details:last-child{border-bottom:3px solid}
 .faq summary{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;padding:22px 0;font-weight:800;font-size:clamp(23px,2.6vw,42px);line-height:1.08;letter-spacing:-.038em;cursor:pointer;list-style:none}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";width:.62em;height:.98em;background:var(--gold);clip-path:var(--chev);margin-right:.3em}
+.faq summary::after{content:"";width:.62em;height:.98em;background:currentColor;clip-path:var(--chev);margin-right:.3em}
 .faq details[open] summary::after{transform:rotate(90deg)}
 .faq p{padding:0 80px 28px 0;max-width:46em;font-size:clamp(18px,1.4vw,21px)}
 
@@ -328,3 +328,49 @@ html:not(.js) .poster,html:not(.js) .device,html:not(.js) .cues,html:not(.js) .s
 .places{display:grid;grid-template-columns:1fr 1fr;gap:12px clamp(28px,5vw,90px);margin-top:16px}
 .gs .facts{border-top:3px solid;padding-top:32px}
 @media (max-width:860px){.cols,.places{grid-template-columns:1fr}.ghero{min-height:0}.gmic{height:min(21svh,178px);right:2px;top:calc(var(--bar) - 2px);bottom:auto;transform:rotate(180deg)}.ghero .lead{max-width:none}}
+
+/* ---------- what you need, tables and the pages for people who search ---------- */
+.small-only{display:none!important}
+.needs{margin-top:clamp(12px,2.2svh,22px);font-size:clamp(15px,1.15vw,18px);line-height:1.4;font-weight:600}
+.get .lead{margin-top:clamp(24px,2.6vw,44px);font-weight:700}
+.need{margin-top:clamp(18px,1.8vw,28px);border-top:3px solid;padding-top:clamp(20px,2vw,32px)}
+.need dd{max-width:24em}
+.get .go{margin-top:28px}
+.act{padding-top:0!important}
+.checked{margin-top:clamp(18px,2vw,30px);font-size:16px;font-weight:600}
+.tbl{width:100%;border-collapse:collapse;margin-top:clamp(24px,3vw,48px);border-bottom:3px solid;text-align:left}
+.tbl th,.tbl td{border-top:3px solid;padding:clamp(16px,1.5vw,24px) clamp(16px,2.4vw,40px) clamp(16px,1.5vw,24px) 0;vertical-align:top;font-size:clamp(18px,1.4vw,22px);line-height:1.4;font-weight:500}
+.tbl thead th{font-size:16px;font-weight:700;padding-block:10px;border-top:0}
+.tbl tbody th{font-weight:800;font-size:clamp(23px,2.3vw,38px);line-height:1.1;letter-spacing:-.036em;width:30%}
+.ask{margin-top:clamp(24px,3vw,48px);border-bottom:3px solid}
+.ask li{border-top:3px solid;padding:20px 0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px 32px}
+.ask q{quotes:none;font-weight:800;font-size:clamp(22px,2.2vw,36px);line-height:1.14;letter-spacing:-.034em}
+.gbell{position:absolute;right:calc(var(--pad) - 5vw);bottom:-1px;width:min(40vw,640px);height:auto}
+.page .ghero h1{font-size:clamp(50px,8.6vw,152px);max-width:7.4em}
+.page .ghero .lead{max-width:25em}
+.page .gs .steps{margin-top:14px}
+.sources{margin-top:18px;max-width:46em}
+.sources li{padding:5px 0;overflow-wrap:anywhere}
+@media (max-width:860px){.gbell{position:static;width:min(78vw,380px);margin:24px auto -1px}.page .ghero{padding-bottom:0}}
+@media (max-width:760px){
+  .big-only{display:none!important}.small-only{display:inline-flex!important}.go.small-only{display:flex!important}
+  .tbl,.tbl tbody,.tbl tr,.tbl th,.tbl td{display:block;width:100%!important}
+  .tbl thead{display:none}
+  .tbl td{border-top:0;padding:0 0 14px}
+  .tbl tbody th{padding-bottom:8px}
+  .ask li{grid-template-columns:1fr}.ask .btn{justify-self:start}
+}
+/* the front page on phones: the text decides the height, the bell never stands on it */
+@media (max-width:760px),(max-aspect-ratio:1/1){
+  .hero{--tx:calc(404px + 12.4svh + max(0px,18vw - 90px));display:flex;flex-direction:column;height:auto;min-height:max(100svh,640px);max-height:none}
+  .hero .say{position:relative;top:auto;left:auto;margin:calc(var(--bar) + clamp(14px,9.4svh - 44px,76px)) var(--pad) 0}
+  .hero .bell{position:relative;right:auto;bottom:auto;flex:none;margin:auto auto calc(var(--bw)*-.2157)}
+  .hero .counter{position:relative;flex:none}
+}
+@media (max-width:350px){.hero h1{font-size:48px}}
+/* pictures at the top of the smaller pages */
+.gsw{position:absolute;right:calc(var(--pad) + 2vw);top:calc(var(--bar) + 5vw);height:min(62svh,38vw,600px);width:auto}
+.page .ghero.two h1{font-size:clamp(50px,7vw,128px);max-width:none}
+.grob{position:absolute;right:calc(var(--pad) - 2vw);bottom:0;width:min(38vw,600px);height:auto}
+.page .ghero{min-height:min(86svh,860px)}
+@media (max-width:860px){.gsw,.grob{position:static;display:block;margin:26px auto 0;height:auto;width:min(46vw,210px)}.grob{width:min(62vw,280px);margin-top:18px}.page .ghero{min-height:0}}

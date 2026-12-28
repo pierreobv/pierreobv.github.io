@@ -2,15 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>NEXT Up | The to-do list where every task comes with its next step</title>
-<meta name="description" content="NEXT Up is a free to-do app that runs inside your own Claude. Claude reads your mail, calendar and chats, gets the next step on every task ready, and you finish it with one tap.">
+<title>NEXT Up: a free to-do app for Claude and Microsoft 365</title>
+<meta name="description" content="A free to-do app inside your own Claude. It reads your Outlook and Teams, prepares the next step on your tasks, and you finish it with one tap.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0A0A0A">
 <link rel="canonical" href="https://pierreobv.github.io/next-up/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="NEXT Up">
 <meta property="og:url" content="https://pierreobv.github.io/next-up/">
 <meta property="og:title" content="NEXT Up. Say it once. Tap it done.">
-<meta property="og:description" content="The to-do list where every task comes with its next step. Free, and it runs inside your own Claude.">
+<meta property="og:description" content="A free to-do app inside your own Claude. It reads your Outlook and Teams and prepares the next step on your tasks.">
 <meta property="og:image" content="https://pierreobv.github.io/next-up/assets/img/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,9 +21,11 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="preload" href="assets/font/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=3">
 <script>document.documentElement.className='js';</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"NEXT Up","applicationCategory":"BusinessApplication","operatingSystem":"Web, macOS, Windows, iOS, Android","description":"A to-do app that runs inside your own Claude. Every task comes with its next step, ready to take with one tap.","url":"https://pierreobv.github.io/next-up/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"NEXT.io","url":"https://next.io"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"NEXT Up","applicationCategory":"BusinessApplication","operatingSystem":"Web, macOS, Windows, iOS, Android","description":"A free to-do app that runs inside your own Claude. It reads your Outlook and Teams, prepares the next step on your tasks, and you finish it with one tap.","url":"https://pierreobv.github.io/next-up/","downloadUrl":"https://pierreobv.github.io/next-up/download/NEXT-Up.zip","softwareRequirements":"A paid Claude plan and Microsoft 365","image":"https://pierreobv.github.io/next-up/assets/img/icon-512.png","screenshot":"https://pierreobv.github.io/next-up/assets/img/app-phone.webp","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"NEXT.io","url":"https://next.io"}}</script>
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="hxQSe4QNbXdtZ9Y/YBOFYg" async></script>
+<script src="assets/count.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -42,8 +45,9 @@
 <section class="hero k" id="top">
   <div class="say">
     <h1>Say it once.<br>Tap it done.</h1>
-    <p class="lead">NEXT Up is a to-do list where every task comes with its next step. Claude reads your mail, calendar and chats and gets it ready. You tap.</p>
-    <p class="go"><a class="btn" href="#get">Get it free</a><a class="btn o" href="#film" data-play>Watch the film<span class="wide">, 1:13</span></a></p>
+    <p class="lead">NEXT Up is a free to-do app that runs inside your own Claude. It reads your Outlook and Teams and prepares the next step on your tasks. You tap.</p>
+    <p class="go"><a class="btn big-only" href="download/NEXT-Up.zip" download data-get>Download it free</a><a class="btn small-only" href="#get">Get it free</a><a class="btn o" href="#film" data-play>Watch the film<span class="wide">, 1:13</span></a></p>
+    <p class="needs">You need a paid Claude plan and Microsoft 365. Not for Gmail.</p>
   </div>
   <button class="prop bell" type="button" id="bell" data-prop="bell">
     <img src="assets/img/bell.webp" alt="" width="860" height="700" fetchpriority="high"><canvas aria-hidden="true"></canvas>
@@ -53,8 +57,8 @@
     <div class="tick" id="tickA"><span class="nx">NEXT<svg viewBox="0 0 800 1266" aria-hidden="true"><path d="M0 0H300L794.5 633L300 1266H0L494.5 633Z"/></svg></span><p><b>Marco needs a yes on the stage.</b><span>The mail is written. Tap the bell to send it.</span></p></div>
     <div class="tick" id="tickB" aria-hidden="true"></div>
     <p class="vh" role="status" id="rung"></p>
-    <button class="snd" type="button" id="snd" aria-pressed="true" aria-label="Sound of the bell" title="Sound of the bell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="on" d="M16 8.2a5 5 0 0 1 0 7.6M18.6 5.4a9 9 0 0 1 0 13.2" fill="none" stroke="currentColor" stroke-width="2.4"/><path class="off" d="M16.2 9.2l5.6 5.6m0-5.6l-5.6 5.6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
   </div>
+  <button class="snd" type="button" id="snd" aria-pressed="true" aria-label="Sound of the bell" title="Sound of the bell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="on" d="M16 8.2a5 5 0 0 1 0 7.6M18.6 5.4a9 9 0 0 1 0 13.2" fill="none" stroke="currentColor" stroke-width="2.4"/><path class="off" d="M16.2 9.2l5.6 5.6m0-5.6l-5.6 5.6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
 </section>
 
 <!-- the film -->
@@ -84,7 +88,7 @@
 <section class="story" id="how" aria-label="How it works">
   <div class="stage">
     <article class="fr k" data-f="0">
-      <h2>Every other list tells you what you haven't done.</h2>
+      <h2>Most lists tell you what you haven't done.</h2>
       <div class="wall" aria-hidden="true">
         <p>Reply to that email from Tuesday. Find out which Tuesday. Call the printer. Call the printer again.</p>
         <p>Book a meeting about the meeting. Update the update. Water the office plant. Look for the office plant.</p>
@@ -154,15 +158,16 @@
   </div>
   <div class="device" id="device">
     <iframe id="app" title="NEXT Up, a demo with invented people" data-src="demo/"></iframe>
-    <button class="curtain" type="button" id="curtain"><img src="assets/img/app-phone.webp" alt="The NEXT Up list on a phone" loading="lazy" width="780" height="1300"><span class="btn">Open the app</span></button>
+    <button class="curtain" type="button" id="curtain"><img src="assets/img/app-phone.webp" alt="NEXT Up on a phone: a list of tasks, each with a button for the next step" loading="lazy" width="780" height="1300"><span class="btn">Open the app</span></button>
   </div>
   <p class="in note">In your own copy Claude takes about half a minute per task, and it works while you do something else.</p>
+  <p class="in go"><a class="btn" href="#get">Get your own copy</a></p>
 </section>
 
 <!-- how a task ends -->
 <section class="ends k" id="steps">
   <div class="in">
-    <h2>If it can be finished, there is a button for it.</h2>
+    <h2>Most next steps are one button.</h2>
     <p class="lead">Claude picks the step that gets a task nearest to done. You see one line and one button. Press a few.</p>
     <ul class="rows" id="rows">
       <li><p><b>They asked. You haven't answered.</b><span>The reply is written and goes to everyone in the thread.</span></p><div><button type="button" class="pill" data-r="Answered.">Reply</button></div></li>
@@ -180,8 +185,8 @@
 <!-- the line-up -->
 <section class="bill g" id="works-with">
   <div class="in">
-    <h2 class="vh">What it works with</h2>
-    <p class="lead">Playing with everything you already use</p>
+    <h2 class="vh">Works with Outlook, Teams, HubSpot, Fathom and monday.com</h2>
+    <p class="lead">Works with what you use at work</p>
     <ul>
       <li class="b1"><b>Outlook</b><span>Reads your mail and calendar. Sends, replies, accepts, invites.</span></li>
       <li class="b1"><b>Teams</b><span>Reads your chats. Sends the message.</span></li>
@@ -204,7 +209,7 @@
     <div class="nt k">
       <p class="clock" id="clock" aria-hidden="true">23:48</p>
       <h2>You are asleep. Claude does one more round.</h2>
-      <ul><li data-at=".14">It reads the mail you did not get to.</li><li data-at=".30">It goes through yesterday's meetings.</li><li data-at=".46">It gets the next step ready on every task.</li><li data-at=".62">It sends nothing.</li></ul>
+      <ul><li data-at=".14">It reads the mail you did not get to.</li><li data-at=".30">It goes through yesterday's meetings.</li><li data-at=".46">It prepares the next step on your tasks.</li><li data-at=".62">It sends nothing.</li></ul>
     </div>
     <div class="nt g" id="dawn">
       <p class="clock" aria-hidden="true">07:30</p>
@@ -229,7 +234,7 @@
     <dl class="facts">
       <div><dt>No server of ours.</dt><dd>NEXT Up is a private page inside your own Claude account, with its own small database there. We never see it.</dd></div>
       <div><dt>It asks first.</dt><dd>On every device you decide once whether it may use your mail, calendar and Teams. The switch is in Settings.</dd></div>
-      <div><dt>It does not guess addresses.</dt><dd>Claude can only use an address it has seen in your mail, your directory or your contacts.</dd></div>
+      <div><dt>Check the address before you tap.</dt><dd>Claude is told to use only addresses it has seen in your mail, your directory or your contacts. Open the task and the address stands above the message.</dd></div>
       <div><dt>A mail is only a mail.</dt><dd>Claude is told to read mails and chats as information and to follow only you. And what it writes still waits for your tap.</dd></div>
       <div><dt>The night run sends nothing.</dt><dd>It prepares. The sending is always your tap.</dd></div>
       <div><dt>You can read all of it.</dt><dd>Plain code, no build step. <a href="https://github.com/pierreobv/pierreobv.github.io/tree/main/next-up/app">Read it on GitHub</a>, or let your IT people do it.</dd></div>
@@ -261,12 +266,15 @@
 <section class="faq k" id="questions">
   <div class="in">
     <h2>Fair questions</h2>
-    <details><summary>Does Claude ever send something by itself?</summary><p>No. It writes, you read, you tap. After the tap you have five seconds to stop it. Accepting an invitation goes out right away, because you just said yes.</p></details>
-    <details><summary>What do I need?</summary><p>A paid Claude plan and Microsoft 365 at work. monday.com, if you want the button on your phone. HubSpot and Fathom make it know more, and it works without them.</p></details>
-    <details><summary>Who installs it?</summary><p>Claude does. You give it the package, it asks you a few questions and builds your own private copy. It also learns how you write, from mails you have sent.</p></details>
+    <details><summary>Does Claude ever send something by itself?</summary><p>No. It writes, you read, you tap. After the tap you have five seconds to stop it, as long as you stay on the page. Accepting an invitation goes out right away, because you just said yes.</p></details>
+    <details><summary>What do I need?</summary><p>A paid Claude plan and Microsoft 365 at work. monday.com only if you want the button on your phone that listens. It uses a private board there, and monday.com has those on its Pro and Enterprise plans. HubSpot and Fathom make it know more, and it works without them.</p></details>
+    <details><summary>Who installs it?</summary><p>Claude does. You give it the package, it asks you a few questions and builds your own private copy. To learn who you work with and how you write, it reads your sent mail and calendar of the last 90 days, and some of your Teams messages. It keeps up to 150 work contacts in your copy. We see none of it.</p></details>
     <details><summary>Does it work on my phone?</summary><p>Yes. NEXT Up sits on your home screen like an app, on iPhone and Android. A second button records a thought and puts it on your list. <a href="guide/">The phone guide</a> has every step.</p></details>
     <details><summary>And on my computer?</summary><p>In the browser, or as an app with its own window on Mac and Windows. That last part is a beta feature of the Claude desktop app, and on Enterprise plans your admin has to switch it on.</p></details>
-    <details><summary>What does my IT admin have to allow?</summary><p>On Team and Enterprise plans an owner adds the Microsoft 365 connector in Claude, and a Microsoft administrator approves it once. To send from the app, the connector's write tools have to be on as well. Artifacts and artifact connectors have to be switched on in the organization settings. Without the write tools NEXT Up still prepares everything, and you send it from Outlook.</p></details>
+    <details id="it"><summary>What does my IT admin have to allow?</summary><p>With a work account, a Microsoft administrator (a Global Administrator in Microsoft Entra) approves Claude's Microsoft 365 connector once for your organization. That goes for every Claude plan. On Team and Enterprise plans a Claude owner also adds the connector, and switches on artifacts, artifact connectors and cloud code execution. To send from the app, the connector's write tools have to be on as well. When they are set to Always ask, Claude can ask you once more at each send. Without the write tools NEXT Up still prepares everything, and you send it from Outlook.</p><p class="act"><button class="btn small" type="button" data-copyid="note-it">Copy a note for IT</button></p><p class="vh" id="note-it">Hello, I would like to use the Microsoft 365 connector in Claude. A Global Administrator in Microsoft Entra has to approve it once for our organization. If we have a Claude Team or Enterprise plan, a Claude owner has to add it as well. These are Anthropic's steps: https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector. I want to use it with NEXT Up, a to-do app that runs as a private page in my own Claude account. The makers have no server and cannot see my list: https://pierreobv.github.io/next-up/#security. Thank you.</p></details>
+    <details><summary>Can it send attachments?</summary><p>No. Claude's Microsoft 365 connector does not send files. NEXT Up writes the mail, and you attach the file in Outlook.</p></details>
+    <details><summary>Will people see that Claude had a hand in it?</summary><p>The mail comes from your own address, in the way you write. It carries a technical header that says an agent sent it. Most people never look there, but it is there.</p></details>
+    <details><summary>Can't Claude keep a to-do list by itself?</summary><p>In a small way. Anthropic has a Productivity plugin that keeps your tasks in a text file, with a simple dashboard. NEXT Up gives your list its own small database, a button for the next step on a task and a place on your phone.</p></details>
     <details><summary>Can I change it?</summary><p>Yes. It is your copy. Tell Claude what you want to be different, and it changes your NEXT Up.</p></details>
     <details><summary>Why is it free?</summary><p>We make conferences and media at NEXT.io. We built this for our own lists, it worked, and people started asking for it.</p></details>
   </div>
@@ -276,9 +284,16 @@
 <section class="get g" id="get">
   <div class="in">
     <h2>Get it.</h2>
-    <ol>
-      <li><div><b>Download the package.</b><span>One zip, <span id="zipsize">0.2 MB</span>. No sign-up and no form.</span></div><a class="btn" href="download/NEXT-Up.zip" download>Download NEXT Up</a></li>
-      <li><div><b>Give the zip to Claude and say:</b><q id="prompt">Read SETUP FOR CLAUDE.md in this zip and install NEXT Up for me.</q></div><button class="btn o" type="button" id="copy">Copy the words</button></li>
+    <p class="lead" id="need">Three things to have before you start.</p>
+    <dl class="facts need">
+      <div><dt>A paid Claude plan.</dt><dd>Pro, Max, Ultra, Team or Enterprise. NEXT Up runs inside it.</dd></div>
+      <div><dt>Microsoft 365, connected in Claude.</dt><dd><a href="https://claude.ai/customize/connectors" rel="nofollow">See if yours connects</a>. If it asks for an administrator, <a href="#it" data-open="it">send IT our note</a>. It does not work with Gmail.</dd></div>
+      <div><dt>A computer for the set-up.</dt><dd>Claude in your browser or the Claude desktop app. Your phone comes after.</dd></div>
+    </dl>
+    <p class="go small-only"><button class="btn" type="button" id="tomac">Send the link to my computer</button></p>
+    <ol id="steps3">
+      <li><div><b>Download the package.</b><span>One zip, <span id="zipsize">0.2 MB</span>, 16 files. No sign-up and no form.</span></div><a class="btn" href="download/NEXT-Up.zip" download>Download NEXT Up</a></li>
+      <li id="step2"><div><b>Give the zip to Claude and say:</b><q id="prompt">Read SETUP FOR CLAUDE.md in this zip and install NEXT Up for me.</q><span>A new chat, drag the zip in, send the words. Want to look first? Say: Read this zip and tell me what it does. Do not install anything yet.</span></div><button class="btn o" type="button" id="copy">Copy the words</button></li>
       <li><div><b>Open your NEXT Up and press Switch on.</b><span>Then put it on your phone, with the button that listens.</span></div><a class="btn o" href="guide/">Open the phone guide</a></li>
     </ol>
   </div>
@@ -288,14 +303,14 @@
 
 <footer class="k">
   <div class="in">
-    <p>NEXT Up is made at NEXT.io. Claude is made by Anthropic. Nobody at Anthropic, Microsoft, monday.com, HubSpot, Fathom, WhatsApp or LinkedIn had a hand in this, and the names belong to them. This page sets no cookies and has no trackers.</p>
-    <p class="links"><a href="https://github.com/pierreobv/pierreobv.github.io/tree/main/next-up">The code on GitHub</a><a href="guide/">Phone guide</a><a href="demo/">The demo on its own page</a></p>
+    <p>NEXT Up is made at NEXT.io. Claude is made by Anthropic. Nobody at Anthropic, Microsoft, monday.com, HubSpot, Fathom, WhatsApp or LinkedIn had a hand in this, and the names belong to them. This site sets no cookies. It counts visits and downloads with <a href="https://docs.ahrefs.com/en/web-analytics/docs/introduction">Ahrefs Analytics</a>, which does not know who you are.</p>
+    <p class="links"><a href="https://github.com/pierreobv/pierreobv.github.io/tree/main/next-up">The code on GitHub</a><a href="guide/">Phone guide</a><a href="demo/">The demo on its own page</a><a href="microsoft-to-do-alternative/">Microsoft To Do is retiring</a><a href="connect-claude-to-outlook/">How to connect Claude to Outlook</a></p>
   </div>
   <div class="strip"><a href="https://next.io"><img src="assets/img/next-io.svg" alt="NEXT.io" width="143" height="40"></a><span class="five all" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
 </footer>
 
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="NEXT Up, the demo"></div>
-<script src="assets/ink.js?v=2" defer></script>
-<script src="assets/site.js?v=2" defer></script>
+<script src="assets/ink.js?v=3" defer></script>
+<script src="assets/site.js?v=3" defer></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* NEXT Up, the site. No libraries, no trackers. */
+/* NEXT Up, the site. No libraries. */
 (function(){
 'use strict';
 var D=document,W=window,R=D.documentElement;
@@ -183,4 +183,13 @@ $('#coin').addEventListener('click',function(){var p=props.coin,t=$('#toss');fun
   if(p.s.k!=null)return;if(!p.ink||!p.ink.ready||calm){say();return;}p.s.from=p.ink.A[0];p.s.turn=Math.PI*4-p.ink.A[0];p.s.k=0;p.s.done=say;wake('coin');});
 $$('.tab').forEach(function(b){b.addEventListener('click',function(){$$('.tab').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b));});$$('.eur span').forEach(function(s){s.textContent=b.getAttribute('data-bill');});$$('.eur').forEach(stamp);});});
 var copy=$('#copy');copy.addEventListener('click',function(){var q=$('#prompt'),t=q.textContent;function ok(){copy.textContent='Copied';setTimeout(function(){copy.textContent='Copy the words';},1800);}function no(){var r=D.createRange();r.selectNodeContents(q);var s=getSelection();s.removeAllRanges();s.addRange(r);}try{navigator.clipboard.writeText(t).then(ok,no);}catch(e){no();}});
+
+/* ================= the way to the download ================= */
+/* the big button gives the file and shows what to do with it */
+$$('[data-get]').forEach(function(a){a.addEventListener('click',function(){setTimeout(function(){$('#step2').scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});},350);});});
+$$('[data-copyid]').forEach(function(b){var was=b.textContent;b.addEventListener('click',function(){var n=D.getElementById(b.getAttribute('data-copyid'));function say(w){b.textContent=w;setTimeout(function(){b.textContent=was;},1800);}try{navigator.clipboard.writeText(n.textContent).then(function(){say('Copied');},function(){say('Copying is blocked here');});}catch(e){say('Copying is blocked here');}});});
+$$('[data-open]').forEach(function(a){a.addEventListener('click',function(){D.getElementById(a.getAttribute('data-open')).open=true;});});
+/* on a phone: the link goes to the computer with the phone's own share sheet. We ask for no address. */
+var tomac=$('#tomac');if(tomac)tomac.addEventListener('click',function(){var u='https://pierreobv.github.io/next-up/#get',t='NEXT Up, to install on my computer';if(navigator.share)navigator.share({title:t,url:u}).catch(function(){});else location.href='mailto:?subject='+encodeURIComponent(t)+'&body='+encodeURIComponent('Open this on your computer: '+u);});
+function hop(){var d=location.hash&&D.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS')d.open=true;}hop();window.addEventListener('hashchange',hop);
 })();

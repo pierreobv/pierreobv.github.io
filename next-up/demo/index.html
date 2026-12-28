@@ -9,8 +9,16 @@
 <meta name="theme-color" content="#242426">
 <link rel="icon" href="../assets/img/icon-192.png">
 <link rel="stylesheet" href="../app/app/app.css">
+<style>
+.getbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 16px;background:#FFCF33;color:#0A0A0A;font:600 14px/1.3 Inter,Arial,sans-serif}
+.getbar a{flex:none;color:#FFCF33;background:#0A0A0A;padding:9px 14px;text-decoration:none;font-weight:800}
+.getbar[hidden]{display:none}
+.alone{display:flex;flex-direction:column}.alone .getbar{flex:none}.alone #app{flex:1;height:auto;min-height:0}
+</style>
 </head>
 <body>
+<div class="getbar" id="getbar" hidden><span>A demo with invented people. Nothing you press is sent.</span><a href="../#get">Get it free</a></div>
+<script>if(self===top){document.getElementById('getbar').hidden=false;document.body.className+=' alone';(function(s){s.src='https://analytics.ahrefs.com/analytics.js';s.async=true;s.setAttribute('data-key','hxQSe4QNbXdtZ9Y/YBOFYg');document.head.appendChild(s);})(document.createElement('script'));}</script>
 <div id="app"><div style="max-width:728px;margin:0 auto;padding:36px 32px"><h1>Next up</h1></div></div>
 <noscript>The demo needs JavaScript.</noscript>
 <script src="demo.js?v=2"></script>
