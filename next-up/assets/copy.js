@@ -5,3 +5,5 @@ document.addEventListener('click',function(e){
   function say(w){b.textContent=w;b._t=setTimeout(function(){b.textContent=was;b._t=0;},1800);}
   try{navigator.clipboard.writeText(n.textContent).then(function(){say('Copied');},function(){say('Copying is blocked here');});}catch(x){say('Copying is blocked here');}
 });
+/* the days until a date */
+[].forEach.call(document.querySelectorAll('[data-until]'),function(b){var n=Math.ceil((new Date(b.getAttribute('data-until')+'T23:59:59')-new Date())/864e5)-1,t=b.nextElementSibling;if(n<1)return;b.textContent=n;b.classList.add('big');t.textContent=(n===1?'day':'days')+' left';});

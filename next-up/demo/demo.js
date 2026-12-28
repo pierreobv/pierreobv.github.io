@@ -17,7 +17,9 @@ function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'
 function nice(d){return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}).replace(',','');}
 function iso(n,h,m){var d=day(n);d.setHours(h,m||0,0,0);return d.toISOString();}
 function wall(n,t){return ymd(day(n))+'T'+t;}
-var FRI=next(5),TUE=next(2,3),THU=next(4,3),YES=-1,BEF=-2;
+/* the last working day before today, and the ones before that, never a holiday at the end of the year */
+function back(n){for(var i=-1;i>-20;i--){var d=day(i),w=d.getDay(),m=d.getMonth(),k=d.getDate();if(w===0||w===6||(m===11&&k>23)||(m===0&&k===1))continue;if(!--n)return i;}return -n;}
+var FRI=next(5),TUE=next(2,3),THU=next(4,3),YES=back(1),BEF=back(2),OLD=back(4);
 var tz='UTC';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';}catch(e){}
 
 /* ---------- what is on the list when the curtain goes up ---------- */
@@ -31,22 +33,27 @@ F.projects.trips.dates=[{id:'d1',title:'Lisbon, site visit',from:ymd(day(TUE)),t
 F.tasks={
  t1:task(1,'Confirm the photographer','summit',mv('message','Nadia needs a yes for both days before '+nice(day(FRI))+'.',['Nadia, mail '+nice(day(YES))],msg(P.nadia,'email','Yes to both days','Hi Nadia, yes to both days. Please send the invoice to finance. Looking forward to it! Alex','done'))),
  t2:task(2,'Pick a room for the opening night','summit',mv('ask','Freya needs one word before '+nice(day(FRI))+'.',['Freya, Teams '+nice(day(YES))],{ask:{q:'Main hall or terrace?',opts:['Main hall','Terrace']}})),
- t3:task(3,'Prepare for the podcast on '+nice(day(FRI)),'pod',mv('read','One page on Priya, and five questions worth asking.',['Priya, mail '+nice(day(BEF)),'Partner call, '+nice(day(-5))],{doc:{title:'Priya Nair, in one page',text:'**The short version:** she built the partner programme from nothing and she is happy to say what did not work. That is the episode.\n\n## Ask her\n1. What did the first ten partners get wrong about you?\n2. Which rule did you break first, and was it worth it?\n3. When do you say no to money?\n4. What would you never build again?\n5. What are you working on that nobody has asked about yet?\n\n## Good to know\n- She prefers mornings. You start at 10:00.\n- She asked for the questions one day before. This page is short enough to send.\n- Last time you spoke, you promised her the delegate list.',links:[]}}),{due:ymd(day(FRI)),when:ymd(day(FRI))}),
+ t3:task(3,'Prepare for the podcast on '+nice(day(FRI)),'pod',mv('read','One page on Priya, and five questions worth asking.',['Priya, mail '+nice(day(BEF)),'Partner call, '+nice(day(OLD))],{doc:{title:'Priya Nair, in one page',text:'**The short version:** she built the partner programme from nothing and she is happy to say what did not work. That is the episode.\n\n## Ask her\n1. What did the first ten partners get wrong about you?\n2. Which rule did you break first, and was it worth it?\n3. When do you say no to money?\n4. What would you never build again?\n5. What are you working on that nobody has asked about yet?\n\n## Good to know\n- She prefers mornings. You start at 10:00.\n- She asked for the questions one day before. This page is short enough to send.\n- Last time you spoke, you promised her the delegate list.',links:[]}}),{due:ymd(day(FRI)),when:ymd(day(FRI))}),
  t4:task(4,'Get the crew together before the walkthrough','summit',mv('event','All three of you are free on '+nice(day(THU))+' at 09:00.',['Calendars, '+nice(day(0))],{ev:{title:'Crew briefing',start:wall(THU,'09:00'),end:wall(THU,'09:30'),tz:tz,with:['freya@example.com','sam@example.com'],names:'Freya and Sam',body:'Half an hour, then we walk the stage at 10:00.',online:false}})),
  t5:task(5,'Send Priya the delegate list','pod',mv('done','Sent on '+nice(day(YES))+' at 16:40. She wrote back: got it.',['Sent mail '+nice(day(YES))],{})),
- t6:task(6,'Get the permit for the terrace','summit',mv('steps','Three things, in this order. The office answers in five days.',['Venue handbook, mail '+nice(day(-6))],{steps:['Ask Tomas for the ground plan with the exits','Fill in the form from the city, two pages','Send both to the permit office before '+nice(day(FRI+7))]})),
+ t6:task(6,'Get the permit for the terrace','summit',mv('steps','Three things, in this order. The office answers in five days.',['Venue handbook, mail '+nice(day(OLD))],{steps:['Ask Tomas for the ground plan with the exits','Fill in the form from the city, two pages','Send both to the permit office before '+nice(day(FRI+7))]})),
  t7:task(7,'Water the office plant',null,null,{moveAt:iso(0,5,40),moveNote:'Only you can do this one.'}),
- w1:task(8,'Final menu for the summit','summit',null,{waitingOn:'Sam Okoro',waitAddr:'',waitSince:iso(-5,10),followUp:ymd(day(3))}),
+ w1:task(8,'Final menu for the summit','summit',null,{waitingOn:'Sam Okoro',waitAddr:'',waitSince:iso(OLD,10),followUp:ymd(day(3))}),
  d1:task(9,'Book the flight to Lisbon','trips',null,{state:'done',doneAt:iso(-1,11)}),
  d2:task(10,'Thank the Cyprus speakers','retreat',null,{state:'done',doneAt:iso(-1,15)})
 };
+/* what got finished in the weeks before */
+[['Book the hotel for the crew','summit'],['Send the floor plan to the venue','summit'],['Answer the caterer','summit'],['Pick the opening music','summit'],['Invite Priya to the podcast','pod'],['Order the badges','summit'],['Move the partner day','trips'],['Sign off the first budget','summit'],['Thank Nadia for the photos','summit'],['Find a studio for the podcast','pod'],['Compare three stage builders','summit'],['Ask Sam for the crew list','summit'],['Choose a week for the retreat','retreat'],['Cancel the old room','retreat'],['Write the welcome note','summit']].forEach(function(x,i){F.tasks['o'+i]=task(12+i,x[0],x[1],null,{state:'done',createdAt:iso(-12-i*3,9),doneAt:iso(-8-Math.round(i*2.6),10+i%7)});});
 F.suggestions={s1:{kind:'task',title:'Send Priya the five questions',why:'She asked for them one day before the recording on '+nice(day(FRI))+'.',project:'pod',move:mv('message','She asked for the questions one day before.',['Priya, mail '+nice(day(BEF))],msg(P.priya,'email','The five questions','Hi Priya, here are the five questions for '+nice(day(FRI))+'. Change what you like. Alex','done')),state:'pending',createdAt:iso(0,5,40)}};
-F.meetings={f1:{title:'Production sync',at:iso(YES,14),source:'fathom',summary:['Production needs 12 metres of stage.','Marco sends the contract as soon as it is confirmed.','The carpet colour is still open.'],people:[{label:'A',name:'Alex Berg',me:true},{label:'B',name:'Freya Holm'},{label:'C',name:'Sam Okoro'}],recs:[{id:'r1',kind:'task',state:'pending',title:'Pick the colour for the stage carpet',why:'Freya waits for your answer.',who:'Alex',at:'21:14',project:'summit',quote:'Alex, you pick the colour and I order it.'}],state:'ready',by:'night',parts:0}};
+F.meetings={f1:{title:'Production sync',at:iso(YES,14),source:'fathom',mins:42,summary:['Production needs 12 metres of stage.','Marco sends the contract as soon as it is confirmed.','The carpet colour is still open.'],people:[{label:'A',name:'Alex Berg',me:true},{label:'B',name:'Freya Holm'},{label:'C',name:'Sam Okoro'}],recs:[{id:'r1',kind:'task',state:'pending',title:'Pick the colour for the stage carpet',why:'Freya waits for your answer.',who:'Alex',at:'21:14',project:'summit',quote:'Alex, you pick the colour and I order it.'}],
+  more:[{id:'x1',kind:'task',state:'pending',title:'Ask Sam if the lights are ordered',why:'Nobody took it.',who:'Sam',at:'28:40',project:'summit',quote:'Somebody should check the lights.'}],state:'ready',by:'night',parts:0},
+ f2:{title:'Call with Priya',at:iso(BEF,10),source:'fathom',mins:25,summary:['Priya wants the questions one day before.','She starts at 10:00 and has one hour.'],people:[{label:'A',name:'Alex Berg',me:true},{label:'B',name:'Priya Nair'}],recs:[],more:[],state:'ready',by:'night',parts:0},
+ f3:{title:'Lisbon venue, first look',at:iso(OLD,15),source:'fathom',mins:55,summary:['The big room fits 300.','Tomas sends an invitation for the walk through.'],people:[{label:'A',name:'Alex Berg',me:true},{label:'B',name:'Tomas Reis'},{label:'C',name:'Freya Holm'}],recs:[],more:[],state:'ready',by:'night',parts:0}};
 
 /* ---------- the made-up office behind it ---------- */
 var MAIL=[{id:'AAMkADmarco0000000000000001',senderName:'Marco Rinaldi',sender:'marco@stages.example',subject:'Second quote, stage',summary:'Second quote attached. I can hold the price until Friday.',receivedDateTime:iso(YES,9,14)},{id:'AAMkADtomas0000000000000002',senderName:'Tomas Reis',sender:'tomas@venue.example',subject:'Lisbon site visit',summary:'I sent you an invitation for the walk through. Does the time work?',receivedDateTime:iso(YES,11,2)},{id:'AAMkADnadia0000000000000003',senderName:'Nadia Weiss',sender:'nadia@photo.example',subject:'Dates',summary:'Can you confirm both days before Friday?',receivedDateTime:iso(YES,15,30)}];
 var CAL=[{id:'evt-lisbon-0001',subject:'Lisbon site visit',start:{dateTime:wall(TUE,'10:00:00'),ianaTimeZone:tz},end:{dateTime:wall(TUE,'12:00:00'),ianaTimeZone:tz},organizerName:'Tomas Reis',organizer:'tomas@venue.example',calendarOwnerResponse:'notResponded',isOrganizer:false,namedAttendees:[]},{id:'evt-walk-0002',subject:'Stage walkthrough',start:{dateTime:wall(THU,'10:00:00'),ianaTimeZone:tz},end:{dateTime:wall(THU,'11:00:00'),ianaTimeZone:tz},organizerName:'Freya Holm',organizer:'freya@example.com',calendarOwnerResponse:'accepted',isOrganizer:false,namedAttendees:[]}];
-function wait(ms,sig){return new Promise(function(ok,no){var t=setTimeout(ok,ms);if(sig)sig.addEventListener('abort',function(){clearTimeout(t);no({code:'cancelled'});});});}
+function wait(ms,sig){if(on&&sig)ms*=.55;return new Promise(function(ok,no){var t=setTimeout(ok,ms);if(sig)sig.addEventListener('abort',function(){clearTimeout(t);no({code:'cancelled'});});});}
 function give(a){return {content:[{type:'text',text:JSON.stringify(a)}]};}
 function office(server,tool,i,o){var s=o&&o.signal;
   if(tool==='outlook_email_search')return wait(620,s).then(function(){var q=String(i.sender||i.recipient||i.query||'').toLowerCase();return give(MAIL.filter(function(m){return (m.sender+' '+m.senderName+' '+m.subject+' '+m.summary).toLowerCase().indexOf(q.split(' ')[0])>=0;}));});
@@ -86,6 +93,20 @@ function stage(told){
   return talk(P.marco,'Second quote, 12 metre stage',b,say,['Marco, mail '+nice(day(YES)),'Freya, Teams '+nice(day(YES)),'Production sync, '+nice(day(YES))]);
 }
 function own(title){return {kind:'read',say:'Your own Claude would look this up now. This one only knows its script.',from:[],doc:{title:'What happens here in your own NEXT Up',text:'This page is a demo, so Claude has a script and this task is not in it.\n\nIn your own copy it now reads your mail, your calendar, Teams and your meetings for **'+title.replace(/[*_`]/g,'')+'**. About half a minute later one of these stands here:\n\n- the message, written the way you write\n- an invitation to accept, or one to send\n- a page to read, with the answer first\n- the steps, when it is a bigger job\n- one question, when only you can decide\n\nTry the demo with someone it knows: *Thank Priya for the introduction*, or *Ask Sam if the lights are ordered*.',links:[]}};}
+/* The three lines behind a task, for someone who has forgotten what it was about. */
+function story(title){
+  var s=title.toLowerCase(),y=nice(day(YES)),A=[
+   [/photographer|nadia/,'Nadia takes the pictures at the summit. She keeps both days free for you.','She asked for a yes on '+y+'.','Say yes to both days.',['Nadia, mail '+y]],
+   [/opening night|room for/,'Freya books the room for the opening night.','Two rooms are left. She asked on '+y+'.','Pick the main hall or the terrace.',['Freya, Teams '+y]],
+   [/stage quote|marco/,'Marco builds the stage. You asked him for a second quote.','He holds the price until '+nice(day(FRI))+'. Freya confirmed 12 metres.','Say yes, and ask for the contract.',['Marco, mail '+y,'Freya, Teams '+y]],
+   [/lisbon|tomas/,'Tomas shows you the venue in Lisbon.','He sent an invitation for '+nice(day(TUE))+' at 10:00.','Accept it. You are free.',['Tomas, mail '+y]],
+   [/podcast|priya/,'Priya is the guest of the next episode.','The recording is on '+nice(day(FRI))+' at 10:00.','Read one page, then send her the questions.',['Priya, mail '+nice(day(BEF))]],
+   [/permit|terrace/,'The terrace needs a permit from the city.','The office answers in five days.','Start with the ground plan from Tomas.',['Venue handbook, mail '+nice(day(OLD))]],
+   [/menu/,'Sam makes the final menu for the summit.','Sam has had it since '+nice(day(OLD))+'.','Nothing yet. It comes back by itself.',['Teams '+nice(day(OLD))]],
+   [/crew|walkthrough/,'Freya, Sam and you walk the stage together.','The walk is on '+nice(day(THU))+' at 10:00.','Put half an hour in the calendar before it.',['Calendars, '+nice(day(0))]]],
+  h=A.filter(function(a){return a[0].test(s);})[0];
+  return h?{what:h[1],now:h[2],todo:h[3],from:h[4]}:{what:'You added this one yourself.',now:'The demo has a script, and this task is not in it.',todo:'In your own copy Claude reads up on it here.',from:[]};
+}
 /* The parts of the script: which lookups to show, then the step. */
 function scene(title,told,hint){
   var s=title.toLowerCase(),p=who(title),first=p&&p.a[0],r;
@@ -94,7 +115,7 @@ function scene(title,told,hint){
   if(p===P.freya&&/floor plan/.test(s))return {look:[['search_mail',{to:'freya@example.com',query:'floor plan'}],['search_teams',{query:'floor plan'}]],out:{kind:'done',say:'Sent on '+nice(day(YES))+' at 17:05. Freya wrote back: perfect, thanks.',from:['Sent mail '+nice(day(YES)),'Freya, Teams '+nice(day(YES))]}};
   if(p===P.tomas&&/lisbon|answer/.test(s))return {look:[['search_mail',{from:'tomas@venue.example'}],['calendar',{from:ymd(day(0)),to:ymd(day(TUE+1))}]],out:{kind:'invite',say:'He invited you for '+nice(day(TUE))+' at 10:00. You are free.',from:['Tomas, mail '+nice(day(YES)),'Calendar'],inv:{id:'evt-lisbon-0001'}}};
   if(/opening night|room for/.test(s)&&told)return {look:[['search_teams',{query:'opening night room'}]],out:talk(P.freya,'Opening night',/hall\W*$/i.test(told)?'Main hall for the opening night. Can you tell the venue today? Thanks!':'Terrace for the opening night. Can you book the heaters as well? Thanks!','Freya can tell the venue today.',['Your answer, '+nice(day(0))],'done')};
-  if(/final menu/.test(s))return {look:[['search_teams',{query:'menu'}]],out:talk(P.sam,'Final menu','Hi Sam, how far are you with the final menu? The venue asks for it this week.','Sam has had it since '+nice(day(-5))+'.',['Teams '+nice(day(-5))])};
+  if(/final menu/.test(s))return {look:[['search_teams',{query:'menu'}]],out:talk(P.sam,'Final menu','Hi Sam, how far are you with the final menu? The venue asks for it this week.','Sam has had it since '+nice(day(OLD))+'.',['Teams '+nice(day(OLD))])};
   if(p&&(r=title.match(new RegExp('\\b(thank|ask|tell|remind|chase|write|email|mail|message|text|answer|reply(?: to)?|send|invite|meet|call|book)\\b[^]*?\\b'+first+'\\b\\s*(.*)$','i')))){
     var v=r[1].toLowerCase(),x=r[2].replace(/[.!?]+$/,'').trim(),b='Hi '+first+', ',look=[['search_mail',{from:p.e}],[/@example\.com/.test(p.e)?'search_teams':'calendar',/@example\.com/.test(p.e)?{query:first}:{from:ymd(day(0)),to:ymd(day(7))}]];
     if(/meet|invite|call|book|lunch|coffee|dinner/.test(v+' '+s)&&v!=='thank'&&v!=='tell')return {look:[['free_times',{emails:[p.e],from:ymd(day(1)),to:ymd(day(8)),minutes:30}]],out:{kind:'event',say:'You are both free on '+nice(day(THU))+' at 14:00.',from:['Both calendars, '+nice(day(0))],ev:{title:/lunch|coffee|dinner/i.test(s)?cap1((s.match(/lunch|coffee|dinner/i)||['Meeting'])[0])+' with '+first:'Alex and '+first,start:wall(THU,'14:00'),end:wall(THU,'14:30'),with:[p.e],names:p.n,body:'',online:true}}};
@@ -116,6 +137,12 @@ async function claude(input,o){
   o=o||{};var q=String(input),m,sig=o.signal;
   if(/^You file notes/.test(q)){m=q.match(/\nNote: """([^]*)"""$/);await wait(1100,sig);return J({items:sort(m?m[1]:''),updates:[],dates:[],new_list:''});}
   if(/^You help .* choose/.test(q)){await wait(1500,sig);var a=[],re=/^- (t[\w]+): ([^\[\n]*)/gm;while((m=re.exec(q)))a.push([m[1],m[2]]);var W=[[/marco|stage quote/i,'The price holds until Friday'],[/photographer/i,'One tap, and Nadia can plan'],[/room|opening/i,'Freya cannot start without it'],[/podcast/i,'Friday is close']];return J({picks:W.map(function(w){var h=a.filter(function(x){return w[0].test(x[1]);})[0];return h&&{id:h[0],why:w[1]};}).filter(Boolean)});}
+  if(/^You are Claude inside NEXT Up/.test(q)&&/HOW TO CHOOSE THE DAY/.test(q)){await wait(900,sig);return J({day:ymd(day(next(2,4))),why:'A week is fair for this one'});}
+  if(/^You are Claude inside NEXT Up/.test(q)&&/"what":"what this is/.test(q)){
+    var tt={};(o.tools||[]).forEach(function(t){tt[t.name]=t;});var ti=(q.match(/\nTitle: ([^\n]*)/)||[])[1]||'',w1=[['search_mail',{query:ti}],['calendar',{from:ymd(day(0)),to:ymd(day(7))}]];
+    for(var j=0;j<w1.length;j++){if(tt[w1[j][0]])try{await tt[w1[j][0]].execute(w1[j][1],{signal:sig});}catch(e){}}
+    await wait(500,sig);return J(story(ti));
+  }
   if(/^You are Claude inside NEXT Up/.test(q)){
     var title=(q.match(/\nTitle: ([^\n]*)/)||[])[1]||'',told=(q.match(/\nAlex NOW SAYS: """([^]*?)"""/)||[])[1]||'',hint=(q.match(/\nWHAT TO DO NOW: ([^\n]*)/)||[])[1]||'',sc=scene(title,told,hint),tools={};(o.tools||[]).forEach(function(t){tools[t.name]=t;});
     await wait(500,sig);
@@ -153,14 +180,45 @@ var caps={db:{doc:doc,collection:function(c){return col(c);}},
   user:{id:async function(){return 'alex';},can:async function(){return true;},isOwner:async function(){return true;}},dictation:dictation};
 window.claude={use:function(n){return new Promise(function(r){setTimeout(function(){r(caps[n]||null);},5);});}};
 
+/* ---------- the tour: the app shows itself, until somebody touches it ---------- */
+var saying=false,on=false,dot=null,foc=HTMLElement.prototype.focus;
+HTMLElement.prototype.focus=function(o){if(!on)return foc.call(this,o);};   /* the page around keeps the keyboard while the tour runs */
+/* inside another page a scroll stays inside this one: the page around must never jump */
+if(self!==top)Element.prototype.scrollIntoView=function(o){var e=this,b=(o&&o.block)||'start',r=e.getBoundingClientRect();for(var p=e.parentElement;p&&p!==document.documentElement;p=p.parentElement){var y=getComputedStyle(p).overflowY;if((y==='auto'||y==='scroll')&&p.scrollHeight>p.clientHeight+1){var q=p.getBoundingClientRect(),d=b==='start'?r.top-q.top:b==='center'?r.top-q.top-(q.height-r.height)/2:r.top<q.top?r.top-q.top:r.bottom>q.bottom?r.bottom-q.bottom:0;p.scrollTop+=d;return;}}};
+var loud=true;
+function halt(e){if(e&&e.isTrusted===false)return;if(!on)return;on=false;window.NU.S.sound=loud;if(dot){dot.remove();dot=null;}parentSay('taken');}
+['pointerdown','keydown','wheel','touchstart'].forEach(function(n){document.addEventListener(n,halt,{capture:true,passive:true});});
+function here(q){var a=document.querySelectorAll(q);for(var i=0;i<a.length;i++){var b=a[i].getBoundingClientRect();if(b.width&&b.top>0&&b.top<innerHeight)return a[i];}return null;}
+function rowBtn(re,w){var a=document.querySelectorAll('.row[data-id]');for(var i=0;i<a.length;i++)if(re.test(a[i].textContent)){var b=a[i].querySelector('.nx button');if(b&&(!w||w.test(b.textContent)))return b;}return null;}
+async function press(b){
+  if(!b||!on||!b.isConnected)return;
+  if(!dot){dot=document.createElement('div');dot.setAttribute('aria-hidden','true');dot.style.cssText='position:fixed;z-index:999;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#FFCF33;border:4px solid #0A0A0A;box-shadow:0 0 0 2px #FFCF33;pointer-events:none;transform:translate('+Math.round(innerWidth*.5)+'px,'+Math.round(innerHeight+30)+'px)';document.body.appendChild(dot);await wait(60);}if(!on||!dot)return;
+  b.scrollIntoView({block:'nearest'});await wait(60);var r=b.getBoundingClientRect(),x=r.left+r.width*.72,y=r.top+r.height*.6;
+  dot.style.transition='transform .52s cubic-bezier(.3,0,.1,1)';dot.style.transform='translate('+x+'px,'+y+'px)';await wait(640);if(!on)return;
+  dot.style.transition='none';dot.style.transform='translate('+x+'px,'+y+'px) scale(.62)';await wait(130);if(!on)return;b.click();await wait(110);if(dot)dot.style.transform='translate('+x+'px,'+y+'px)';
+}
+async function tour(){
+  if(on)return;on=true;loud=window.NU.S.sound;window.NU.S.sound=false;   /* no sound that nobody asked for */
+  async function step(find,ms,after){if(!on)return;var b=await until(function(){return !on||find();},ms);if(!on||!b||b===true)return;await press(b);if(on)await wait(after);}
+  await window.NUDEMO.say(press);
+  await step(function(){return rowBtn(/Marco/,/Mail/);},9000,2300);
+  await step(function(){return here('.pane .gold');},2500,2300);
+  if(on)window.NU.close();if(on)await wait(500);
+  await step(function(){return rowBtn(/Lisbon/,/Accept/);},6000,1700);
+  await step(function(){return rowBtn(/floor plan/,/Done/);},3000,1300);
+  await step(function(){return rowBtn(/delegate list/,/Done/);},3000,2600);
+  if(on){on=false;window.NU.S.sound=loud;if(dot){dot.remove();dot=null;}parentSay('shown');}
+}
+
 /* ---------- what the page around the demo may ask for ---------- */
 function until(f,ms){return new Promise(function(ok){var t=Date.now();(function go(){var v=f();if(v||Date.now()-t>(ms||4000))ok(v);else setTimeout(go,60);})();});}
-window.NUDEMO={
-  say:async function(){var N=window.NU;N.go('next');var b=await until(function(){return document.querySelector('.add .mic');},1500);if(!b){var plus=document.querySelector('.fab,[aria-label="Add a task"]');if(plus&&plus.tagName==='BUTTON'){plus.click();b=await until(function(){return document.querySelector('.add .mic');});}}
-    if(!b)return;b.click();await until(function(){return !talking&&/Lisbon/.test(window.NU.S.cap||'');},9000);await wait(700);var s=document.querySelector('.sheeta .send')||document.querySelector('.add .send');if(s)s.click();},
-  tell:async function(words){var N=window.NU,t=N.all('tasks').filter(function(x){return x.state==='open'&&/stage quote/i.test(x.title);})[0];
+async function speak(hit){var N=window.NU;N.go('home');await wait(160);var b=await until(function(){return document.querySelector('.add .mic');},1500);if(!b){var plus=document.querySelector('.fab,[aria-label="Add a task"]');if(plus&&plus.tagName==='BUTTON'){if(hit)await hit(plus);else plus.click();b=await until(function(){return document.querySelector('.add .mic');});}}
+    if(!b)return;if(hit){await hit(b);if(!on)return;}else b.click();await until(function(){return !talking&&/Lisbon/.test(window.NU.S.cap||'');},9000);await wait(700);var s=document.querySelector('.sheeta .send')||document.querySelector('.add .send');if(s){if(hit)await hit(s);else s.click();}}
+window.NUDEMO={tour:tour,stop:function(){halt();},
+  say:async function(hit){saying=true;try{await speak(hit);}finally{saying=false;}},
+  tell:async function(words){var N=window.NU,was=saying;function marco(){return N.all('tasks').filter(function(x){return x.state==='open'&&/stage quote/i.test(x.title);})[0];}await until(function(){return !saying;},15000);if(was)await until(marco,6000);var t=marco();
     if(!t){var id=N.newTask({title:'Chase Marco about the stage quote',project:'summit',rank:Date.now(),move:N.normMove(Object.assign(stage(''),{by:'night'})),moveAt:new Date().toISOString()});t={id:id};await wait(200);}
-    N.open(t.id);await wait(500);N.solve(t.id,words);},
-  run:function(){window.NU.go('next');setTimeout(function(){var b=Array.prototype.filter.call(document.querySelectorAll('button'),function(x){return /Go through them/.test(x.textContent);})[0];if(b)b.click();},250);}
+    N.open(t.id);await wait(500);await until(function(){return !N.S.busy[t.id];},15000);N.solve(t.id,words);},
+  run:function(){window.NU.go('home');setTimeout(function(){var b=Array.prototype.filter.call(document.querySelectorAll('button'),function(x){return /^Go through/.test(x.textContent.trim());})[0];if(b)b.click();},250);}
 };
 })();

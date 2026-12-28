@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="../assets/img/icon-48.png">
 <link rel="apple-touch-icon" href="../assets/img/icon-180.png">
 <link rel="preload" href="../assets/font/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=3">
+<link rel="stylesheet" href="../assets/site.css?v=4">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to connect Claude to Outlook, step by step","datePublished":"2026-12-28","dateModified":"2026-12-28","image":"https://pierreobv.github.io/next-up/assets/img/share.png","mainEntityOfPage":"https://pierreobv.github.io/next-up/connect-claude-to-outlook/","author":{"@type":"Organization","name":"NEXT.io","url":"https://next.io"},"publisher":{"@type":"Organization","name":"NEXT.io","url":"https://next.io"}}</script>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="hxQSe4QNbXdtZ9Y/YBOFYg" async></script>
 </head>
@@ -33,9 +33,9 @@
 <section class="ghero two k">
   <div class="in">
     <h1>Connect Claude to Outlook.</h1>
-    <p class="lead">Claude can read your Outlook mail and calendar, and send when you allow it. With a personal account you can do it alone. With a work account an administrator has to say yes once.</p>
+    <p class="lead">Personal account: do it alone, in a minute. Work account: an administrator says yes once.</p>
     <p class="go"><a class="btn" href="#personal">Personal account</a><a class="btn o" href="#work">Work account</a></p>
-    <p class="needs">Checked on 28 December 2026 against Anthropic's help pages. We are not Anthropic.</p>
+    <p class="needs">Checked on 28 December 2026 with Anthropic's help pages. We are not Anthropic.</p>
   </div>
   <img class="gsw" src="../assets/img/switch.webp" alt="" width="832" height="1120">
 </section>
@@ -43,27 +43,27 @@
 <section class="gs g" id="personal">
   <div class="in">
     <h2>With a personal account</h2>
-    <p class="lead">Outlook.com, Hotmail, Live and MSN. It works since 2 November 2026 on the Free, Pro, Max and Ultra plans, and nobody has to approve it.</p>
+    <p class="lead">Outlook.com, Hotmail, Live and MSN. On the Free, Pro, Max and Ultra plans.</p>
     <ol class="steps big">
       <li>Open <a href="https://claude.ai/customize/connectors" rel="nofollow">the connectors page</a> in Claude, in your browser.</li>
       <li>Find <b>Microsoft 365</b> and press <b>Connect</b>.</li>
       <li>Choose <b>Personal account</b> and sign in to Microsoft.</li>
       <li>Open a new chat and ask: What is in my calendar this week?</li>
     </ol>
-    <p class="note">You get mail, calendar and your own OneDrive. Teams, SharePoint and shared mailboxes are not part of it. On Team and Enterprise plans a personal account is not offered.</p>
+    <p class="note">You get mail, calendar and your OneDrive. No Teams, SharePoint or shared mailboxes. Not on Team and Enterprise plans.</p>
   </div>
 </section>
 
 <section class="gs k" id="work">
   <div class="in">
     <h2>With a work account</h2>
-    <p class="lead">Three people can be involved. In a small company that may all be you.</p>
+    <p class="lead">Up to three people. In a small company that may all be you.</p>
     <ol class="steps big">
       <li><b>The Claude owner</b>, on Team and Enterprise plans only: Organization settings, Connectors, Add, then pick Microsoft 365.</li>
       <li><b>The Microsoft administrator</b>, on every Claude plan: a Global Administrator in Microsoft Entra approves the connector once for the whole organization.</li>
       <li><b>You</b>: open <a href="https://claude.ai/customize/connectors" rel="nofollow">the connectors page</a>, find <b>Microsoft 365</b>, press <b>Connect</b> or <b>Add</b>, choose <b>Work or school account</b> and sign in.</li>
     </ol>
-    <p class="note"><b>You see a message that an administrator must grant permission?</b> Then step 2 is missing. Send your IT people this note.</p>
+    <p class="note"><b>It says an administrator must grant permission?</b> Then step 2 is missing. Send your IT this note.</p>
     <p class="go"><button class="btn" type="button" data-copyid="note-it">Copy the note for IT</button><a class="btn o" href="https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector">Anthropic's steps for admins</a></p>
     <p class="vh" id="note-it">Hello, I would like to use the Microsoft 365 connector in Claude. A Global Administrator in Microsoft Entra has to approve it once for our organization. If we have a Claude Team or Enterprise plan, a Claude owner has to add it as well. Claude then sees only what I can already see in Microsoft 365. These are Anthropic's steps: https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector and this is their security guide: https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide. Thank you.</p>
   </div>
@@ -73,10 +73,10 @@
   <div class="in">
     <h2>Reading and sending are two things</h2>
     <div class="cols">
-      <div><h3>Reading</h3><p>Once you are connected, Claude can search your mail and calendar, and Teams with a work account. It sees what you can already see in Microsoft 365, and nothing more.</p></div>
-      <div><h3>Sending</h3><p>Every sending tool can be allowed, blocked, or set to ask you each time. With a work account your administrators decide whether Claude may send at all. With a personal account you find it under Tool permissions, and it starts switched on.</p></div>
-      <div><h3>What it can't do</h3><p>Send files. You attach those in Outlook. A mail that Claude sends also carries a technical header that says an agent sent it.</p></div>
-      <div><h3>On your phone</h3><p>Connect in the browser first. After that it works in the Claude app on iPhone and Android as well.</p></div>
+      <div><h3>Reading</h3><p>Your mail and calendar, and Teams with a work account. It sees what you can see, nothing more.</p></div>
+      <div><h3>Sending</h3><p>Allow it, block it, or let it ask each time, under Tool permissions. With a work account your administrators decide. With a personal account it starts switched on.</p></div>
+      <div><h3>What it can't do</h3><p>Send files. You attach those in Outlook. Its mails carry a technical header that says an agent sent them.</p></div>
+      <div><h3>On your phone</h3><p>Connect in the browser first. Then it works in the Claude app too.</p></div>
     </div>
   </div>
 </section>
@@ -84,7 +84,7 @@
 <section class="gs k" id="ask">
   <div class="in">
     <h2>Ask this first</h2>
-    <p class="lead">Three questions that show within a minute whether it was worth it.</p>
+    <p class="lead">Three questions to start with.</p>
     <ul class="ask">
       <li><q id="q1">What did I promise in my sent mail this week, and have not done yet?</q><button class="btn small" type="button" data-copyid="q1">Copy</button></li>
       <li><q id="q2">Which invitations in my calendar have I not answered?</q><button class="btn small" type="button" data-copyid="q2">Copy</button></li>
@@ -96,9 +96,13 @@
 <section class="gs g" id="list">
   <div class="in">
     <h2>Then give it your list</h2>
-    <p class="lead">A chat gives you an answer. A list keeps it until it is done. That is why we made NEXT Up, a free to-do app that runs inside your own Claude, reads Outlook and Teams, and puts the prepared reply under the task with a Send button.</p>
+    <p class="lead">NEXT Up is a free to-do app inside your own Claude. It reads Outlook and Teams and writes the reply. You press Send.</p>
+    <div class="flow run" aria-hidden="true">
+      <ul><li>Outlook</li><li>Teams</li><li>Calendar</li><li>Meetings</li></ul>
+      <div class="cl"><span class="clt">Your Claude</span><div class="nu"><p><img src="../assets/img/icon-48.png" alt="" width="30" height="30">NEXT <b>Up</b></p><p class="r"><s></s><u></u><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h16v11H4zM4.500 7l7.500 6 7.500-6"/></svg>Mail</i></p><p class="r"><s></s><u></u><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h7l4 4v12H7zM14 4v4h4"/></svg>Read</i></p><p class="r"><s></s><u></u><i class="now"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.500h14V19H5zM5 10.500h14M9 4v4M15 4v4"/></svg>Accept</i></p><p class="r"><s></s><u></u><i class="now"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Done?</i></p></div></div>
+    </div>
     <p class="go"><a class="btn" href="../demo/">Try the demo</a><a class="btn o" href="../#get">Get it free</a></p>
-    <p class="needs">It needs a paid Claude plan and Microsoft 365 at work. We have not tested it with a personal account yet. The demo needs no login.</p>
+    <p class="needs">It needs a paid Claude plan and Microsoft 365 at work. Not tested with a personal account yet.</p>
   </div>
 </section>
 
@@ -129,6 +133,6 @@
   <div class="in"><p>NEXT Up is made at NEXT.io. Nobody at Anthropic or Microsoft had a hand in this page, and the names belong to them. This site sets no cookies. It counts visits and downloads with <a href="https://docs.ahrefs.com/en/web-analytics/docs/introduction">Ahrefs Analytics</a>, which does not know who you are.</p><p class="links"><a href="../">NEXT Up, a free to-do app for Claude and Microsoft 365</a><a href="../microsoft-to-do-alternative/">Microsoft To Do is retiring</a><a href="../guide/">Phone guide</a></p></div>
   <div class="strip"><a href="https://next.io"><img src="../assets/img/next-io.svg" alt="NEXT.io" width="143" height="40"></a><span class="five all" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
 </footer>
-<script src="../assets/copy.js?v=3" defer></script>
+<script src="../assets/copy.js?v=4" defer></script>
 </body>
 </html>

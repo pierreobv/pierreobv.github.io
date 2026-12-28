@@ -6,7 +6,7 @@ NEXT Up is a free to-do app that runs inside your own Claude, for people who wor
 
 You need a paid Claude plan and Microsoft 365. It does not work with Gmail.
 
-**The site, the film and a demo you can press: https://pierreobv.github.io/next-up/**
+**The site, with a demo you can press: https://pierreobv.github.io/next-up/**
 
 ## Get it
 
