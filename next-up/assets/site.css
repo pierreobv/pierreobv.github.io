@@ -449,3 +449,52 @@ html:not(.js) .device,html:not(.js) .cues,html:not(.js) .snd,html:not(.js) #agai
 @media (min-width:761px) and (max-width:1000px){.robot2{height:50%}.p-night h3+p{max-width:7.6em}.four .p-night h3{bottom:86px}}
 @media (max-width:760px) and (max-height:700px){.robot{height:calc(var(--u)*24)}}
 @media (max-width:860px){.left.many{visibility:hidden}}
+/* ---------- Claude and Outlook: small windows that work by themselves. Without motion they show the end ---------- */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:48px clamp(28px,5vw,90px);margin-top:clamp(28px,3.6vw,60px)}
+.duo h3{margin-top:26px}.duo h3+p{margin-top:10px;max-width:26em}.duo .go{margin-top:20px}
+.win{position:relative;overflow:hidden;border:clamp(4px,.5vw,8px) solid var(--fg);padding:clamp(14px,1.6vw,26px);font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.win>b{display:block;font-size:clamp(20px,2vw,34px);padding-bottom:clamp(10px,1vw,16px);border-bottom:3px solid}
+.duo .win{height:clamp(270px,25vw,400px)}
+.win p{max-width:none}
+.qq{width:max-content;margin:clamp(14px,1.4vw,24px) 0 0 auto;border:3px solid;padding:.4em .7em;font-size:clamp(17px,1.5vw,25px)}
+.arr,.chain h3{--h:clamp(46px,4.4vw,70px);display:flex;align-items:center;height:var(--h);width:max-content;padding:0 calc(var(--h)*.39 + 22px) 0 clamp(14px,1.6vw,26px);background:var(--fg);color:var(--bg);font-weight:800;font-size:clamp(20px,2vw,32px);letter-spacing:-.04em;clip-path:polygon(0 0,calc(100% - var(--h)*.39) 0,100% 50%,calc(100% - var(--h)*.39) 100%,0 100%)}
+.arr{margin:clamp(12px,1.2vw,20px) 0 0 calc(clamp(14px,1.6vw,26px)*-1)}
+.ln{display:grid;gap:clamp(9px,.9vw,14px);margin-top:clamp(16px,1.6vw,26px)}
+.win .ln i,.side i{display:block;height:clamp(9px,.85vw,14px);background:var(--fg);width:74%}
+.ln i:nth-child(2){width:52%}.ln i:nth-child(3){width:63%}
+.w-add .ln{gap:clamp(20px,2vw,34px)}.w-add .ln i:nth-child(even){width:88%}.w-add .ln i:nth-child(4){width:46%}
+.side{position:absolute;right:-1px;top:0;bottom:0;width:46%;background:var(--fg);color:var(--bg);padding:clamp(14px,1.6vw,26px);font-size:clamp(20px,2vw,34px);display:grid;align-content:start;gap:clamp(10px,1vw,16px)}
+.side i{background:var(--bg);width:90%}.side i:first-of-type{margin-top:clamp(14px,1.6vw,26px)}.side i:last-of-type{width:56%}
+@keyframes w-in{0%,14%{transform:translateX(-104%)}24%,100%{transform:none}}
+@keyframes w-l1{0%,34%{visibility:hidden}35%,100%{visibility:visible}}@keyframes w-l2{0%,42%{visibility:hidden}43%,100%{visibility:visible}}@keyframes w-l3{0%,50%{visibility:hidden}51%,100%{visibility:visible}}
+.w-con .arr{animation:w-in 6s cubic-bezier(.3,0,.1,1) infinite both}
+.w-con .ln i,.side i{animation:w-l1 6s step-end infinite both}.w-con .ln i:nth-child(2),.side i:nth-of-type(2){animation-name:w-l2}.w-con .ln i:nth-child(3),.side i:nth-of-type(3){animation-name:w-l3}
+@keyframes w-dock{0%,10%{transform:translateX(-230%)}28%,100%{transform:none}}
+.side{animation:w-dock 6s cubic-bezier(.3,0,.1,1) infinite both}
+.withpic{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:center;margin-top:clamp(24px,3vw,48px)}
+.page .gs .withpic .steps{margin-top:0}
+.withpic .steps.big li{padding-left:clamp(56px,5.4vw,92px)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:clamp(52px,4.6vw,74px);padding:0 clamp(10px,1vw,16px);border-bottom:3px solid;font-size:clamp(17px,1.5vw,25px)}
+.row:last-child{border-bottom:0}
+.bt{display:grid;background:var(--fg);color:var(--bg);padding:.42em .6em;font-size:.86em}
+.bt i{grid-area:1/1;font-style:normal;text-align:center}.bt i:first-child{visibility:hidden}
+.pick{background:var(--fg);color:var(--bg)}
+@keyframes w-ask{0%,64%{visibility:visible}65%,100%{visibility:hidden}}@keyframes w-yes{0%,64%{visibility:hidden}65%,100%{visibility:visible}}
+@keyframes w-opt{0%,24%{visibility:hidden}25%,100%{visibility:visible}}
+@keyframes w-pick{0%,24%{visibility:hidden;background:none;color:inherit}25%,44%{visibility:visible;background:none;color:inherit}45%,100%{visibility:visible;background:var(--fg);color:var(--bg)}}
+@keyframes w-press{0%,17%,24%,100%{transform:none}18%,23%{transform:scale(.88)}}
+.bt{animation:w-press 6.4s step-end infinite both}.bt i:first-child{animation:w-ask 6.4s step-end infinite both}.bt i:last-child{animation:w-yes 6.4s step-end infinite both}
+.opt{animation:w-opt 6.4s step-end infinite both}.pick{animation:w-pick 6.4s step-end infinite both}
+.chain{display:grid;grid-template-columns:repeat(3,1fr);gap:32px clamp(20px,2.4vw,40px);margin-top:clamp(28px,3.4vw,56px)}
+.chain p{margin-top:16px;max-width:22em}
+.chain h3{width:100%;font-size:clamp(20px,2vw,32px)}
+@keyframes w-nudge{0%,16%,100%{transform:none}8%{transform:translateX(12px)}}
+.chain h3{animation:w-nudge 4.2s cubic-bezier(.3,0,.1,1) infinite both}.chain li:nth-child(2) h3{animation-delay:.35s}.chain li:nth-child(3) h3{animation-delay:.7s}
+.chain+.go{margin-top:clamp(28px,3vw,44px)}
+@keyframes w-no{0%,34%{background:none;color:inherit}35%,100%{background:var(--fg);color:var(--bg)}}
+.nope{padding:0 .1em;margin-left:-.02em;background:var(--fg);color:var(--bg);animation:w-no 3s step-end infinite both}
+#no .tbl tbody th{width:46%;font-size:clamp(21px,1.9vw,31px)}
+@media (max-width:860px){.duo,.withpic,.chain{grid-template-columns:1fr}.duo .win{height:270px}.chain{gap:28px}.chain p{max-width:none}}
+@media (max-width:760px){#no .tbl tbody th{width:100%}}
+.page .hd{display:flex;align-items:center;justify-content:space-between;gap:20px}.page.held *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.page .halt{display:none}}

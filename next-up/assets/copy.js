@@ -7,3 +7,6 @@ document.addEventListener('click',function(e){
 });
 /* the days until a date */
 [].forEach.call(document.querySelectorAll('[data-until]'),function(b){var n=Math.ceil((new Date(b.getAttribute('data-until')+'T23:59:59')-new Date())/864e5)-1,t=b.nextElementSibling;if(n<1)return;b.textContent=n;b.classList.add('big');t.textContent=(n===1?'day':'days')+' left';});
+/* one button that holds the moving pictures */
+document.documentElement.classList.add('js');
+[].forEach.call(document.querySelectorAll('.halt'),function(b){b.addEventListener('click',function(){var on=document.body.classList.toggle('held');b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Play the moving pictures':'Pause the moving pictures');});});
