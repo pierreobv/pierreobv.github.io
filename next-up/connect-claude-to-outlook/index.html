@@ -17,8 +17,8 @@
 <link rel="icon" type="image/png" sizes="48x48" href="../assets/img/icon-48.png">
 <link rel="apple-touch-icon" href="../assets/img/icon-180.png">
 <link rel="preload" href="../assets/font/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=5">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to connect Claude to Outlook: connector or add-in","datePublished":"2026-12-28","dateModified":"2026-12-29","image":"https://pierreobv.github.io/next-up/assets/img/share.png","mainEntityOfPage":"https://pierreobv.github.io/next-up/connect-claude-to-outlook/","author":{"@type":"Organization","name":"NEXT.io","url":"https://next.io"},"publisher":{"@type":"Organization","name":"NEXT.io","url":"https://next.io"}}</script>
+<link rel="stylesheet" href="../assets/site.css?v=6">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to connect Claude to Outlook: connector or add-in","datePublished":"2026-12-28","dateModified":"2026-12-30","image":"https://pierreobv.github.io/next-up/assets/img/share.png","mainEntityOfPage":"https://pierreobv.github.io/next-up/connect-claude-to-outlook/","author":{"@type":"Organization","name":"NEXT.io","url":"https://next.io"},"publisher":{"@type":"Organization","name":"NEXT.io","url":"https://next.io"}}</script>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="hxQSe4QNbXdtZ9Y/YBOFYg" async></script>
 </head>
 <body class="guide page">
@@ -123,9 +123,9 @@
     <h2>Questions</h2>
     <details><summary>Can Claude send mail for me?</summary><p>With the connector, yes. On a personal account it asks before it sends, unless you told it not to ask. At work your administrators decide. It can't attach files. The add-in never sends. You press Send.</p></details>
     <details><summary>Does it work on my phone?</summary><p>The connector does. Connect on the web first.</p></details>
-    <details><summary>Does it work with Gmail?</summary><p>Claude has a separate connector for Gmail. NEXT Up does not work with Gmail.</p></details>
-    <details><summary>Can a mail trick Claude?</summary><p>It can try. Mails can hide instructions. So let Claude ask before it sends, and read what it wrote before you say yes.</p></details>
-    <details><summary>How do I disconnect it?</summary><p>Open <a href="https://claude.ai/customize/connectors/yours" rel="nofollow">your connectors</a> in Claude, find Microsoft 365 and press Disconnect. With a personal account the permission also stays in your Microsoft account until you remove it there.</p></details>
+    <details><summary>Does it work with Gmail?</summary><p>Claude has another connector for that. NEXT Up does not work with Gmail.</p></details>
+    <details><summary>Can a mail trick Claude?</summary><p>It can try. Mails can hide instructions. Let Claude ask before it sends, and read before you say yes.</p></details>
+    <details><summary>How do I disconnect it?</summary><p>Open <a href="https://claude.ai/customize/connectors/yours" rel="nofollow">your connectors</a> in Claude, find Microsoft 365 and press Disconnect. With a personal account, remove the permission in your Microsoft account too.</p></details>
     <details><summary>Where does this come from?</summary><ul class="sources">
       <li><a href="https://support.claude.com/en/articles/15183774-connect-to-microsoft-365">Anthropic, Connect to Microsoft 365</a></li>
       <li><a href="https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector">Anthropic, Set up the Microsoft 365 connector</a></li>
@@ -143,8 +143,12 @@
       <ul><li>Outlook</li><li>Teams</li><li>Calendar</li><li>Meetings</li></ul>
       <div class="cl"><span class="clt">Your Claude</span><div class="nu"><p><img src="../assets/img/icon-48.png" alt="" width="30" height="30">NEXT <b>Up</b></p><p class="r"><s></s><u></u><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h16v11H4zM4.500 7l7.500 6 7.500-6"/></svg>Mail</i></p><p class="r"><s></s><u></u><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h7l4 4v12H7zM14 4v4h4"/></svg>Read</i></p><p class="r"><s></s><u></u><i class="now"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.500h14V19H5zM5 10.500h14M9 4v4M15 4v4"/></svg>Accept</i></p><p class="r"><s></s><u></u><i class="now"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Done?</i></p></div></div>
     </div>
-    <p class="go"><a class="btn" href="../demo/">Try the demo</a><a class="btn o" href="../#get">Get it free</a></p>
+    <p class="go"><a class="btn" href="../demo/">Try the demo</a><a class="btn o big-only" href="../download/NEXT-Up.zip" download data-next="after">Download it free</a><a class="btn o small-only" href="../#get">Get it free</a></p>
     <p class="needs">It needs a paid Claude plan and Microsoft 365 at work. Not tested with a personal account yet.</p>
+    <div class="after run" id="after" tabindex="-1" hidden>
+      <div class="pic p2" aria-hidden="true"><em>Claude</em><i class="zip">zip</i><u></u></div>
+      <div><b>Drop the zip into Claude and say:</b><q id="say">Read SETUP FOR CLAUDE.md in this zip and install NEXT Up for me.</q><button class="btn" type="button" data-copyid="say">Copy the words</button></div>
+    </div><!--after-->
   </div>
 </section>
 </main>
@@ -152,6 +156,7 @@
   <div class="in"><p>NEXT Up is made at NEXT.io. Nobody at Anthropic or Microsoft had a hand in this page, and the names belong to them. This site sets no cookies. It counts visits and downloads with <a href="https://docs.ahrefs.com/en/web-analytics/docs/introduction">Ahrefs Analytics</a>, which does not know who you are.</p><p class="links"><a href="../">NEXT Up, a free to-do app for Claude and Microsoft 365</a><a href="../microsoft-to-do-alternative/">Microsoft To Do is retiring</a><a href="../guide/">Phone guide</a></p></div>
   <div class="strip"><a href="https://next.io"><img src="../assets/img/next-io.svg" alt="NEXT.io" width="143" height="40"></a><span class="five all" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
 </footer>
-<script src="../assets/copy.js?v=5" defer></script>
+<script src="../assets/count.js?v=6" defer></script>
+<script src="../assets/copy.js?v=6" defer></script>
 </body>
 </html>

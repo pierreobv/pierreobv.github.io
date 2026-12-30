@@ -21,11 +21,11 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="preload" href="assets/font/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=5">
+<link rel="stylesheet" href="assets/site.css?v=6">
 <script>document.documentElement.className='js';</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"NEXT Up","applicationCategory":"BusinessApplication","operatingSystem":"Web, macOS, Windows, iOS, Android","description":"A free to-do app that runs inside your own Claude. It reads your Outlook and Teams, prepares the next step on your tasks, and you finish it with one tap.","url":"https://pierreobv.github.io/next-up/","downloadUrl":"https://pierreobv.github.io/next-up/download/NEXT-Up.zip","softwareRequirements":"A paid Claude plan and Microsoft 365","image":"https://pierreobv.github.io/next-up/assets/img/icon-512.png","screenshot":"https://pierreobv.github.io/next-up/assets/img/app-phone.webp","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"NEXT.io","url":"https://next.io"}}</script>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="hxQSe4QNbXdtZ9Y/YBOFYg" async></script>
-<script src="assets/count.js?v=5" defer></script>
+<script src="assets/count.js?v=6" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -208,10 +208,10 @@
 <section class="get g" id="get">
   <div class="in">
     <h2>Get it free.</h2>
-    <p class="lead">No sign-up. No form.</p>
-    <p class="go small-only"><button class="btn" type="button" id="tomac">Send the link to my computer</button></p>
+    <div class="top"><p class="lead">No sign-up.</p><ul class="needs" aria-label="What it needs"><li><svg class="tk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.500l5.500 5.500L20 6.500"/></svg>Paid Claude plan</li><li><svg class="tk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.500l5.500 5.500L20 6.500"/></svg>Microsoft 365</li><li><svg class="tk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.500l5.500 5.500L20 6.500"/></svg>A computer, once</li></ul></div>
+    <p class="go small-only" aria-live="polite"><button class="btn" type="button" id="tomac">Send the link to my computer</button></p>
     <ol id="steps3">
-      <li><div class="pic p1" aria-hidden="true"><i class="zip">zip</i><i class="tray"></i></div><b>Download the zip.</b><a class="btn" href="download/NEXT-Up.zip" download>Download NEXT Up</a><span><span id="zipsize">0.3 MB</span></span></li>
+      <li><div class="pic p1" aria-hidden="true"><i class="zip">zip</i><i class="tray"></i></div><b>Download the zip.</b><a class="btn dl" href="download/NEXT-Up.zip" download>Download NEXT Up</a><span><span id="zipsize">0.3 MB</span></span></li>
       <li id="step2"><div class="pic p2" aria-hidden="true"><em>Claude</em><i class="zip">zip</i><u></u></div><b>Drop it into Claude and say:</b><q id="prompt">Read SETUP FOR CLAUDE.md in this zip and install NEXT Up for me.</q><button class="btn o" type="button" id="copy">Copy the words</button></li>
       <li><div class="pic p3" aria-hidden="true"><i class="tog"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i></div><b>Open it. Press Switch on.</b><a class="btn o" href="guide/">Put it on your phone</a></li>
     </ol>
@@ -244,7 +244,7 @@
 </footer>
 
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="NEXT Up"></div>
-<script src="assets/ink.js?v=5" defer></script>
-<script src="assets/site.js?v=5" defer></script>
+<script src="assets/ink.js?v=6" defer></script>
+<script src="assets/site.js?v=6" defer></script>
 </body>
 </html>

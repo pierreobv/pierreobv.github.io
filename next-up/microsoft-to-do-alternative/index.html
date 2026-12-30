@@ -17,8 +17,8 @@
 <link rel="icon" type="image/png" sizes="48x48" href="../assets/img/icon-48.png">
 <link rel="apple-touch-icon" href="../assets/img/icon-180.png">
 <link rel="preload" href="../assets/font/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=5">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Microsoft To Do is retiring: what to use instead","datePublished":"2026-12-28","dateModified":"2026-12-28","image":"https://pierreobv.github.io/next-up/assets/img/share.png","mainEntityOfPage":"https://pierreobv.github.io/next-up/microsoft-to-do-alternative/","author":{"@type":"Organization","name":"NEXT.io","url":"https://next.io"},"publisher":{"@type":"Organization","name":"NEXT.io","url":"https://next.io"}}</script>
+<link rel="stylesheet" href="../assets/site.css?v=6">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Microsoft To Do is retiring: what to use instead","datePublished":"2026-12-28","dateModified":"2026-12-30","image":"https://pierreobv.github.io/next-up/assets/img/share.png","mainEntityOfPage":"https://pierreobv.github.io/next-up/microsoft-to-do-alternative/","author":{"@type":"Organization","name":"NEXT.io","url":"https://next.io"},"publisher":{"@type":"Organization","name":"NEXT.io","url":"https://next.io"}}</script>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="hxQSe4QNbXdtZ9Y/YBOFYg" async></script>
 </head>
 <body class="guide page">
@@ -48,7 +48,7 @@
       <tbody>
         <tr><th scope="row">December 2026</th><td>A new My tasks starts in Planner, for work and school accounts.</td></tr>
         <tr><th scope="row">Before 30 June 2027</th><td>Microsoft promises an export of your data. How is not published yet. It may not fit into another app.</td></tr>
-        <tr><th scope="row">30 June 2027</th><td>The apps stop on the web, Windows, Mac, iPhone and Android. Your old tasks also leave Planner.</td></tr>
+        <tr><th scope="row">30 June 2027</th><td>The apps stop on the web, Windows, Mac, iPhone and Android. You can see your old tasks in Planner until then.</td></tr>
         <tr><th scope="row">Later</th><td>Other apps can still read your To Do lists for a while. Microsoft will name that end separately.</td></tr>
       </tbody>
     </table>
@@ -60,7 +60,7 @@
   <div class="in">
     <h2>Work account or personal account?</h2>
     <div class="cols">
-      <div><h3>Work or school</h3><p>Microsoft sends you to Planner. You can use it today. Your old To Do lists are not moved into it.</p></div>
+      <div><h3>Work or school</h3><p>Microsoft sends you to Planner. You can use it today.</p></div>
       <div><h3>Personal</h3><p>No Planner for you, also not with Microsoft 365 Personal or Family. Microsoft says to choose another app.</p></div>
     </div>
   </div>
@@ -93,8 +93,12 @@
       <div><h3>Good for you if</h3><p>Your tasks come out of Outlook, Teams and meetings, and you have a paid Claude plan. It is free and private to you.</p></div>
       <div><h3>Not for you if</h3><p>You use Gmail, have no paid Claude plan, or want to bring years of finished tasks. We have not tested it with a personal Outlook.com account yet. With a work account your IT <a href="../connect-claude-to-outlook/#work">says yes once</a>.</p></div>
     </div>
-    <p class="go"><a class="btn" href="../demo/">Try the demo</a><a class="btn o" href="../#get">Get it free</a></p>
-    <p class="needs">The demo is the real app with invented people. No login.</p>
+    <p class="go"><a class="btn" href="../demo/">Try the demo</a><a class="btn o big-only" href="../download/NEXT-Up.zip" download data-next="after">Download it free</a><a class="btn o small-only" href="../#get">Get it free</a></p>
+    <p class="needs">It needs a paid Claude plan and Microsoft 365 at work. The demo needs no login.</p>
+    <div class="after run" id="after" tabindex="-1" hidden>
+      <div class="pic p2" aria-hidden="true"><em>Claude</em><i class="zip">zip</i><u></u></div>
+      <div><b>Drop the zip into Claude and say:</b><q id="say">Read SETUP FOR CLAUDE.md in this zip and install NEXT Up for me.</q><button class="btn" type="button" data-copyid="say">Copy the words</button></div>
+    </div><!--after-->
   </div>
 </section>
 
@@ -114,7 +118,6 @@
   <div class="in">
     <h2>Questions</h2>
     <details><summary>Is Microsoft To Do being discontinued?</summary><p>Yes. Microsoft retires the To Do apps on 30 June 2027, for work, school and personal accounts.</p></details>
-    <details><summary>Do my tasks move to Planner?</summary><p>No. Until 30 June 2027 you can see them there. After that you can't, and they are not moved.</p></details>
     <details><summary>Will Microsoft delete my tasks on that day?</summary><p>Microsoft says the retirement does not itself schedule your task data for deletion. It has not said how you could still reach it, so take a copy before the end of June.</p></details>
     <details><summary>Should I move now?</summary><p>There is time. If your lists are long, use an import while To Do still runs. If you are waiting for Microsoft's own export, look at its page again in the spring.</p></details>
     <details><summary>Does NEXT Up work without Claude?</summary><p>No. It runs inside your own Claude account and needs a paid plan: Pro, Max, Ultra, Team or Enterprise. NEXT Up itself costs nothing.</p></details>
@@ -138,6 +141,7 @@
   <div class="in"><p>NEXT Up is made at NEXT.io. Nobody at Microsoft, Anthropic, Todoist, TickTick, Any.do or Superlist had a hand in this page, and the names belong to them. This site sets no cookies. It counts visits and downloads with <a href="https://docs.ahrefs.com/en/web-analytics/docs/introduction">Ahrefs Analytics</a>, which does not know who you are.</p><p class="links"><a href="../">NEXT Up, a free to-do app for Claude and Microsoft 365</a><a href="../connect-claude-to-outlook/">How to connect Claude to Outlook</a><a href="../guide/">Phone guide</a></p></div>
   <div class="strip"><a href="https://next.io"><img src="../assets/img/next-io.svg" alt="NEXT.io" width="143" height="40"></a><span class="five all" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
 </footer>
-<script src="../assets/copy.js?v=5" defer></script>
+<script src="../assets/count.js?v=6" defer></script>
+<script src="../assets/copy.js?v=6" defer></script>
 </body>
 </html>

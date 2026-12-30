@@ -10,3 +10,8 @@ document.addEventListener('click',function(e){
 /* one button that holds the moving pictures */
 document.documentElement.classList.add('js');
 [].forEach.call(document.querySelectorAll('.halt'),function(b){b.addEventListener('click',function(){var on=document.body.classList.toggle('held');b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Play the moving pictures':'Pause the moving pictures');});});
+/* the button gives the file and shows on the same page what to do with it */
+document.addEventListener('click',function(e){
+  var a=e.target.closest('[data-next]'),n=a&&document.getElementById(a.getAttribute('data-next'));if(!n)return;
+  setTimeout(function(){n.hidden=false;n.focus({preventScroll:true});n.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});},350);
+});

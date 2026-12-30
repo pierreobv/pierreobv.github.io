@@ -265,10 +265,10 @@ html:not(.js) .num{font-size:clamp(34px,5vw,80px)}
 .get h2{font-size:clamp(68px,14.6vw,260px);line-height:.88;letter-spacing:-.06em}
 .get .lead{margin-top:.8em;font-weight:700}
 .get ol{counter-reset:n;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,2.6vw,44px);margin-top:clamp(28px,3.4vw,56px)}
-.get li{counter-increment:n;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-.get li>b{font-weight:800;font-size:clamp(24px,2.3vw,38px);line-height:1.08;letter-spacing:-.04em}
-.get li>b::before{content:counter(n) ". "}
-.get li>span{font-size:17px}
+.get ol li{counter-increment:n;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.get ol li>b{font-weight:800;font-size:clamp(24px,2.3vw,38px);line-height:1.08;letter-spacing:-.04em}
+.get ol li>b::before{content:counter(n) ". "}
+.get ol li>span{font-size:17px}
 .get q{quotes:none;font-weight:600;font-size:clamp(17px,1.3vw,20px);line-height:1.4}
 .pic{position:relative;width:100%;aspect-ratio:16/10;background:var(--ink);color:var(--gold);overflow:hidden}
 .zip{position:absolute;display:grid;place-items:center;width:27%;aspect-ratio:1/1.18;background:var(--gold);color:var(--ink);font-style:normal;font-weight:800;font-size:clamp(20px,2vw,34px);letter-spacing:-.05em;clip-path:polygon(0 0,70% 0,100% 25%,100% 100%,0 100%)}
@@ -498,3 +498,29 @@ html:not(.js) .device,html:not(.js) .cues,html:not(.js) .snd,html:not(.js) #agai
 @media (max-width:760px){#no .tbl tbody th{width:100%}}
 .page .hd{display:flex;align-items:center;justify-content:space-between;gap:20px}.page.held *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){.page .halt{display:none}}
+
+/* ---------- the way to the download ---------- */
+.get .top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 48px}
+.get .top .needs{margin-top:14px}
+.after{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);align-items:center;gap:clamp(22px,3vw,52px);margin-top:clamp(28px,3vw,48px);padding-top:clamp(28px,3vw,48px);border-top:3px solid}
+.after[hidden]{display:none}.after:focus{outline:0}
+.after>div:last-child{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.after b{font-weight:800;font-size:clamp(24px,2.3vw,38px);line-height:1.08;letter-spacing:-.04em}
+.after q{quotes:none;font-weight:600;font-size:clamp(17px,1.3vw,20px);line-height:1.4}
+/* on a phone the link to the computer comes first, and the three steps stand close together */
+@media (max-width:760px){
+  .get h2{font-size:clamp(60px,17.6vw,120px)}
+  .get .top .needs{margin-top:16px}
+  .get ol{gap:0;margin-top:36px}
+  .get ol li{display:grid;grid-template-columns:minmax(88px,28%) minmax(0,1fr);gap:10px 16px;align-items:start;justify-items:start;padding:18px 0;border-top:3px solid}
+  .get ol li .pic{grid-row:1/4;aspect-ratio:1/1}
+  .get ol li>:not(.pic){grid-column:2}
+  .get ol li>b{font-size:22px}.get ol li .btn{--h:48px;font-size:16px}
+  .get ol li>span{font-size:16px}
+  .get .zip{font-size:17px}.get .p2 .zip{width:24%;font-size:12px}.get .p2 em{font-size:16px}
+  .get .p1 .tray,.get .p3 .tog{border-width:4px}.get .p2::before,.get .p3 .ln{border-width:3px}.get .p2::before{border-width:3px}
+  .dl{color:var(--fg)}
+  .dl::after{content:"";position:absolute;inset:3px 4.6px 3px 3px;z-index:-1;background:var(--bg);clip-path:polygon(0 0,calc(100% - var(--t) + 1px) 0,100% 50%,calc(100% - var(--t) + 1px) 100%,0 100%)}
+  .after{grid-template-columns:1fr}
+}
+.p3 .ln{margin-top:0}

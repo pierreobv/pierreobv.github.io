@@ -210,6 +210,11 @@ $$('[data-get]').forEach(function(a){a.addEventListener('click',function(){setTi
 $$('[data-copyid]').forEach(function(b){var was=b.textContent;b.addEventListener('click',function(){var n=D.getElementById(b.getAttribute('data-copyid'));function say(w){b.textContent=w;setTimeout(function(){b.textContent=was;},1800);}try{navigator.clipboard.writeText(n.textContent).then(function(){say('Copied');},function(){say('Copying is blocked here');});}catch(e){say('Copying is blocked here');}});});
 $$('[data-open]').forEach(function(a){a.addEventListener('click',function(){D.getElementById(a.getAttribute('data-open')).open=true;});});
 /* on a phone: the link goes to the computer with the phone's own share sheet. We ask for no address. */
-var tomac=$('#tomac');if(tomac)tomac.addEventListener('click',function(){var u='https://pierreobv.github.io/next-up/#get',t='NEXT Up, to install on my computer';if(navigator.share)navigator.share({title:t,url:u}).catch(function(){});else location.href='mailto:?subject='+encodeURIComponent(t)+'&body='+encodeURIComponent('Open this on your computer: '+u);});
+var tomac=$('#tomac');if(tomac)tomac.addEventListener('click',function(){
+  var u='https://pierreobv.github.io/next-up/?utm_source=phone#get',t='NEXT Up, to install on my computer';
+  function mail(){location.href='mailto:?subject='+encodeURIComponent(t)+'&body='+encodeURIComponent('Open this on your computer: '+u);}
+  if(!navigator.share)return mail();
+  try{navigator.share({title:t,url:u}).then(function(){tomac.textContent='Now open it there';},function(e){if(!e||e.name!=='AbortError')mail();});}catch(e){mail();}
+});
 function hop(){var d=location.hash&&D.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS')d.open=true;}hop();window.addEventListener('hashchange',hop);
 })();
